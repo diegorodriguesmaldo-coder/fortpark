@@ -6,6 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { useParking } from "@/hooks/use-parking";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
+import { useUserRole } from "@/hooks/use-user-role";
 import DashboardPanel from "@/components/DashboardPanel";
 import MainMenu from "@/components/MainMenu";
 import PatioPage from "@/components/PatioPage";
@@ -23,6 +24,7 @@ const Index = () => {
   const navigate = useNavigate();
   const { spots, stats, history, registerEntry, registerExit } = useParking();
   const { signOut } = useAuth();
+  const { canAccessAdmin } = useUserRole();
   const { theme, toggleTheme } = useTheme();
   const [selectedSpot, setSelectedSpot] = useState<ParkingSpot | null>(null);
   const [exitSpot, setExitSpot] = useState<ParkingSpot | null>(null);
@@ -162,9 +164,11 @@ const Index = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setView("admin")}>
-                  Administração
-                </DropdownMenuItem>
+                {canAccessAdmin && (
+                  <DropdownMenuItem onClick={() => setView("admin")}>
+                    Administração
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onClick={async () => { await signOut(); navigate("/login"); }}>
                   Sair
                 </DropdownMenuItem>
@@ -192,6 +196,7 @@ const Index = () => {
             onPatio={() => { setEntryMode(null); setView("patio"); }}
             onCaixa={() => setView("caixa")}
             caixaCount={history.length}
+            canAccessCaixa={canAccessAdmin}
           />
         )}
 
