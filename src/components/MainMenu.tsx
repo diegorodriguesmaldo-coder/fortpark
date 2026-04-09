@@ -7,6 +7,7 @@ interface Props {
   onPatio: () => void;
   onCaixa: () => void;
   caixaCount?: number;
+  canAccessCaixa?: boolean;
 }
 
 const buttons = [
@@ -16,7 +17,7 @@ const buttons = [
   { key: "caixa", label: "CAIXA", icon: Receipt, bg: "bg-amber-500 hover:bg-amber-600" },
 ] as const;
 
-export default function MainMenu({ onEntrada, onSaida, onPatio, onCaixa, caixaCount }: Props) {
+export default function MainMenu({ onEntrada, onSaida, onPatio, onCaixa, caixaCount, canAccessCaixa = true }: Props) {
   const handlers: Record<string, () => void> = {
     entrada: onEntrada,
     saida: onSaida,
@@ -24,10 +25,14 @@ export default function MainMenu({ onEntrada, onSaida, onPatio, onCaixa, caixaCo
     caixa: onCaixa,
   };
 
+  const visibleButtons = canAccessCaixa
+    ? buttons
+    : buttons.filter((b) => b.key !== "caixa");
+
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        {buttons.map((btn, i) => (
+        {visibleButtons.map((btn, i) => (
           <motion.button
             key={btn.key}
             initial={{ opacity: 0, scale: 0.9 }}
