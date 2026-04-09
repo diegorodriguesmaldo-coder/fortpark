@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, MoreVertical, Car, Image, LogOut, Trash2 } from "lucide-react";
+import { ArrowLeft, MoreVertical, Car, Bike, Image, LogOut, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -107,19 +107,27 @@ export default function PatioPage({ spots, onBack, onExit, onExitPage }: Props) 
         ) : (
           sorted.map((spot) => {
             const v = spot.vehicle!;
+            const vehicleColor = v.color ? 
+              ({ "Vermelho": "#e53935", "Preto": "#212121", "Branco": "#fafafa", "Prata": "#9e9e9e", "Azul": "#1e88e5", "Cinza": "#757575", "Verde": "#43a047", "Amarelo": "#fdd835", "Marrom": "#6d4c41", "Bege": "#d7ccc8" } as Record<string, string>)[v.color] || "#212121"
+              : "#212121";
+            const isMoto = v.category === "moto";
+            const VehicleIcon = isMoto ? Bike : Car;
             return (
               <div key={spot.id} className="border-b border-border">
                 <div className="flex items-start gap-3 px-4 py-3">
-                  {/* Thumbnail placeholder */}
-                  <div className="w-20 h-16 rounded bg-muted flex items-center justify-center shrink-0">
-                    <Image className="h-8 w-8 text-muted-foreground/50" />
+                  {/* Thumbnail with vehicle color */}
+                  <div
+                    className="w-20 h-16 rounded flex items-center justify-center shrink-0 border border-border"
+                    style={{ backgroundColor: vehicleColor + "22" }}
+                  >
+                    <VehicleIcon className="h-8 w-8" style={{ color: vehicleColor }} />
                   </div>
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-lg font-bold text-foreground">{v.plate}</span>
-                      <Car className="h-5 w-5 text-muted-foreground" />
+                      <VehicleIcon className="h-5 w-5" style={{ color: vehicleColor }} />
                     </div>
                     <p className="text-sm font-medium text-foreground">{v.model}</p>
                     <p className="text-sm text-muted-foreground">{spot.label}</p>
@@ -130,7 +138,7 @@ export default function PatioPage({ spots, onBack, onExit, onExitPage }: Props) 
                     <div className="flex items-center gap-1">
                       <div
                         className="w-6 h-6 rounded border border-border"
-                        style={{ backgroundColor: "#212121" }}
+                        style={{ backgroundColor: vehicleColor }}
                       />
                       <Button
                         variant="ghost"
