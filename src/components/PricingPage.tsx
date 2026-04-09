@@ -73,7 +73,7 @@ export default function PricingPage({ onBack }: PricingPageProps) {
   const isDiaria = form.charge_type === "diaria";
 
   const handleSave = async () => {
-    const payload: Record<string, unknown> = {
+    const payload = {
       category: form.category,
       charge_type: form.charge_type,
       description: form.description || null,
