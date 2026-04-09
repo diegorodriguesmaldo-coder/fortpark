@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 190 60% 42%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 10% 92%;
+    --secondary-foreground: 220 16% 30%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 215 12% 45%;
+
+    --accent: 190 50% 92%;
+    --accent-foreground: 190 50% 25%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 55% 42%;
+    --success-foreground: 145 80% 95%;
+
+    --warning: 38 90% 55%;
+    --warning-foreground: 38 90% 10%;
+
+    --occupied: 0 65% 55%;
+    --occupied-foreground: 0 80% 95%;
+
+    --available: 145 55% 42%;
+    --available-foreground: 145 80% 95%;
+
+    --reserved: 38 90% 55%;
+    --reserved-foreground: 38 90% 10%;
+
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 190 60% 42%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 16% 30%;
+    --sidebar-primary: 190 60% 42%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 10% 94%;
+    --sidebar-accent-foreground: 220 16% 30%;
+    --sidebar-border: 220 10% 88%;
+    --sidebar-ring: 190 60% 42%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 14%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 14%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 190 60% 42%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 16% 20%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 14% 18%;
+    --muted-foreground: 215 12% 55%;
+
+    --accent: 190 50% 30%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 145 55% 42%;
+    --success-foreground: 145 80% 95%;
+
+    --warning: 38 90% 55%;
+    --warning-foreground: 38 90% 10%;
+
+    --occupied: 0 65% 55%;
+    --occupied-foreground: 0 80% 95%;
+
+    --available: 145 55% 42%;
+    --available-foreground: 145 80% 95%;
+
+    --reserved: 38 90% 55%;
+    --reserved-foreground: 38 90% 10%;
+
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 190 60% 42%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 12%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 190 60% 42%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 14% 18%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 14% 22%;
+    --sidebar-ring: 190 60% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}

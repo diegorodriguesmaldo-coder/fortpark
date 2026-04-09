@@ -1,0 +1,1 @@
+ALTER TABLE public.pricing_rules ADD COLUMN charge_type text NOT NULL DEFAULT 'rotativo';
