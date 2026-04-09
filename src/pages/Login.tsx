@@ -118,6 +118,19 @@ export default function Login() {
             {loading ? "Aguarde..." : isSignUp ? "CRIAR CONTA" : "ENTRAR"}
           </Button>
 
+          {!isSignUp && (
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id="remember"
+                checked={rememberMe}
+                onCheckedChange={(checked) => setRememberMe(checked === true)}
+              />
+              <label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer select-none">
+                Lembrar meu email
+              </label>
+            </div>
+          )}
+
           <div className="flex items-center justify-between">
             <button
               type="button"
