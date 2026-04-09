@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ParkingSquare } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
+
+const REMEMBER_KEY = "parking_remember_email";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -13,6 +16,15 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(REMEMBER_KEY);
+    if (saved) {
+      setEmail(saved);
+      setRememberMe(true);
+    }
+  }, []);
 
   // Redirect if already logged in
   if (user) {
@@ -40,6 +52,11 @@ export default function Login() {
         if (error) {
           toast.error("Email ou senha incorretos");
         } else {
+          if (rememberMe) {
+            localStorage.setItem(REMEMBER_KEY, email);
+          } else {
+            localStorage.removeItem(REMEMBER_KEY);
+          }
           navigate("/");
         }
       }
@@ -100,6 +117,19 @@ export default function Login() {
           >
             {loading ? "Aguarde..." : isSignUp ? "CRIAR CONTA" : "ENTRAR"}
           </Button>
+
+          {!isSignUp && (
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id="remember"
+                checked={rememberMe}
+                onCheckedChange={(checked) => setRememberMe(checked === true)}
+              />
+              <label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer select-none">
+                Lembrar meu email
+              </label>
+            </div>
+          )}
 
           <div className="flex items-center justify-between">
             <button
