@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ParkingSquare } from "lucide-react";
+import { ParkingSquare, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 
@@ -16,6 +16,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
   useEffect(() => {
@@ -102,13 +103,23 @@ export default function Login() {
             className="border-0 border-b border-border rounded-none px-0 text-lg shadow-none focus-visible:ring-0 bg-transparent"
           />
 
-          <Input
-            type="password"
-            placeholder="senha"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="border-0 border-b border-border rounded-none px-0 text-lg shadow-none focus-visible:ring-0 bg-transparent"
-          />
+          <div className="relative">
+            <Input
+              type={showPassword ? "text" : "password"}
+              placeholder="senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="border-0 border-b border-border rounded-none px-0 pr-10 text-lg shadow-none focus-visible:ring-0 bg-transparent"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground transition-colors"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+            </button>
+          </div>
 
           <Button
             type="submit"
