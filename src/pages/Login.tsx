@@ -2,24 +2,67 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { ParkingSquare } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "sonner";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { signIn, signUp, resetPassword, user } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [savePassword, setSavePassword] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  // Redirect if already logged in
+  if (user) {
+    navigate("/", { replace: true });
+    return null;
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: integrate with auth
-    navigate("/");
+    if (!email || !password) {
+      toast.error("Preencha email e senha");
+      return;
+    }
+    setLoading(true);
+    try {
+      if (isSignUp) {
+        const { error } = await signUp(email, password);
+        if (error) {
+          toast.error(error.message);
+        } else {
+          toast.success("Conta criada! Verifique seu email para confirmar o cadastro.");
+        }
+      } else {
+        const { error } = await signIn(email, password);
+        if (error) {
+          toast.error("Email ou senha incorretos");
+        } else {
+          navigate("/");
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    if (!email) {
+      toast.error("Digite seu email primeiro");
+      return;
+    }
+    const { error } = await resetPassword(email);
+    if (error) {
+      toast.error(error.message);
+    } else {
+      toast.success("Email de recuperação enviado!");
+    }
   };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
       <header className="bg-destructive text-destructive-foreground">
         <div className="px-4 py-3">
           <h1 className="text-xl font-bold tracking-tight">Meu Estacionamento Digital</h1>
@@ -27,15 +70,13 @@ export default function Login() {
       </header>
 
       <div className="flex-1 flex flex-col items-center px-6 pt-10">
-        {/* Logo */}
         <div className="w-40 h-40 rounded-2xl bg-card border border-border flex items-center justify-center mb-10 shadow-lg">
           <div className="w-24 h-24 rounded-full bg-destructive flex items-center justify-center">
             <ParkingSquare className="h-14 w-14 text-destructive-foreground" />
           </div>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleLogin} className="w-full max-w-sm space-y-6">
+        <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-6">
           <Input
             type="email"
             placeholder="usuario@email.com"
@@ -52,30 +93,28 @@ export default function Login() {
             className="border-0 border-b border-border rounded-none px-0 text-lg shadow-none focus-visible:ring-0 bg-transparent"
           />
 
-          <div className="flex items-center gap-2">
-            <Checkbox
-              id="save-password"
-              checked={savePassword}
-              onCheckedChange={(v) => setSavePassword(v === true)}
-            />
-            <label htmlFor="save-password" className="text-sm text-muted-foreground cursor-pointer">
-              Salvar senha
-            </label>
-          </div>
-
           <Button
             type="submit"
+            disabled={loading}
             className="w-full h-12 text-lg font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            ENTRAR
+            {loading ? "Aguarde..." : isSignUp ? "CRIAR CONTA" : "ENTRAR"}
           </Button>
 
           <div className="flex items-center justify-between">
-            <button type="button" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
               Esqueceu a senha?
             </button>
-            <button type="button" className="text-sm text-destructive hover:text-destructive/80 transition-colors font-medium">
-              Novo estacionamento
+            <button
+              type="button"
+              onClick={() => setIsSignUp(!isSignUp)}
+              className="text-sm text-destructive hover:text-destructive/80 transition-colors font-medium"
+            >
+              {isSignUp ? "Já tenho conta" : "Novo estacionamento"}
             </button>
           </div>
         </form>
