@@ -187,6 +187,7 @@ const Index = () => {
           cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle.category) && !["grande", "caminhonete"].includes(s.vehicle.category)).length}
           vans={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && ["grande", "caminhonete"].includes(s.vehicle.category)).length}
           motos={spots.filter((s) => s.status === "occupied" && s.vehicle?.category === "moto").length}
+          canViewFinancials={canAccessAdmin}
         />
 
         {view === "home" && (

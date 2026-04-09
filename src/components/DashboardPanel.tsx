@@ -10,6 +10,7 @@ interface Props {
   cars: number;
   vans: number;
   motos: number;
+  canViewFinancials?: boolean;
 }
 
 export default function DashboardPanel({
@@ -18,7 +19,8 @@ export default function DashboardPanel({
   exits,
   cars,
   vans,
-  motos
+  motos,
+  canViewFinancials = true
 }: Props) {
   const [visible, setVisible] = useState(true);
 
@@ -51,7 +53,7 @@ export default function DashboardPanel({
       {/* Main content row - always side by side */}
       <div className="flex flex-row gap-3">
         {/* Financial box or logo */}
-        {!visible ?
+        {!canViewFinancials || !visible ?
         <div className="rounded-lg bg-card border border-border p-2.5 w-44 shrink-0 flex items-center justify-center">
             <span className="text-lg font-bold text-primary">{parkingName}</span>
           </div> :
