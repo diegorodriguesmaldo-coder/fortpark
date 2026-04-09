@@ -14,14 +14,14 @@ export function useParking() {
   const [spots, setSpots] = useState<ParkingSpot[]>(createInitialSpots);
   const [history, setHistory] = useState<ParkingRecord[]>([]);
 
-  const registerEntry = useCallback((spotId: number, plate: string, model: string, phone?: string, category?: string) => {
+  const registerEntry = useCallback((spotId: number, plate: string, model: string, phone?: string, category?: string, color?: string) => {
     setSpots((prev) =>
       prev.map((s) =>
         s.id === spotId
           ? {
               ...s,
               status: "occupied" as const,
-              vehicle: { plate: plate.toUpperCase(), model, category, entryTime: new Date(), spotId, phone },
+              vehicle: { plate: plate.toUpperCase(), model, category, color, entryTime: new Date(), spotId, phone },
             }
           : s
       )

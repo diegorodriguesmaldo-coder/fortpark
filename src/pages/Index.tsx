@@ -84,7 +84,7 @@ const Index = () => {
         onSubmit={(data) => {
           const availableSpot = spots.find((s) => s.status === "available");
           if (availableSpot) {
-            registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category);
+            registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
           }
           setView("home");
         }}

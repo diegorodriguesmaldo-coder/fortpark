@@ -11,6 +11,7 @@ export interface VehicleEntry {
   plate: string;
   model: string;
   category?: string;
+  color?: string;
   entryTime: Date;
   spotId: number;
   phone?: string;
