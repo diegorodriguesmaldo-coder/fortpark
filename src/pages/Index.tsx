@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useParking } from "@/hooks/use-parking";
 import { useTheme } from "@/hooks/use-theme";
+import { useAuth } from "@/hooks/use-auth";
 import DashboardPanel from "@/components/DashboardPanel";
 import MainMenu from "@/components/MainMenu";
 import PatioPage from "@/components/PatioPage";
@@ -21,6 +22,7 @@ type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admi
 const Index = () => {
   const navigate = useNavigate();
   const { spots, stats, history, registerEntry, registerExit } = useParking();
+  const { signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [selectedSpot, setSelectedSpot] = useState<ParkingSpot | null>(null);
   const [exitSpot, setExitSpot] = useState<ParkingSpot | null>(null);
@@ -163,7 +165,7 @@ const Index = () => {
                 <DropdownMenuItem onClick={() => setView("admin")}>
                   Administração
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate("/login")}>
+                <DropdownMenuItem onClick={async () => { await signOut(); navigate("/login"); }}>
                   Sair
                 </DropdownMenuItem>
               </DropdownMenuContent>
