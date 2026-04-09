@@ -52,6 +52,11 @@ export default function Login() {
         if (error) {
           toast.error("Email ou senha incorretos");
         } else {
+          if (rememberMe) {
+            localStorage.setItem(REMEMBER_KEY, email);
+          } else {
+            localStorage.removeItem(REMEMBER_KEY);
+          }
           navigate("/");
         }
       }
