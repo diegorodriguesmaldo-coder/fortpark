@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
-import { Car } from "lucide-react";
+import { Car, Bike } from "lucide-react";
 import type { ParkingSpot } from "@/types/parking";
+
+const COLOR_MAP: Record<string, string> = {
+  "Vermelho": "#e53935", "Preto": "#212121", "Branco": "#fafafa", "Prata": "#9e9e9e",
+  "Azul": "#1e88e5", "Cinza": "#757575", "Verde": "#43a047", "Amarelo": "#fdd835",
+  "Marrom": "#6d4c41", "Bege": "#d7ccc8",
+};
 
 interface Props {
   spots: ParkingSpot[];
@@ -35,7 +41,12 @@ export default function ParkingGrid({ spots, onSpotClick }: Props) {
           >
             <div className={`absolute top-2 right-2 h-2 w-2 rounded-full ${dotStyles[spot.status]} ${spot.status === "available" ? "animate-pulse-slow" : ""}`} />
             {spot.status === "occupied" ? (
-              <Car className="h-6 w-6 text-occupied mb-1" />
+              (() => {
+                const isMoto = spot.vehicle?.category === "moto";
+                const VIcon = isMoto ? Bike : Car;
+                const vColor = spot.vehicle?.color ? COLOR_MAP[spot.vehicle.color] || undefined : undefined;
+                return <VIcon className="h-6 w-6 mb-1" style={vColor ? { color: vColor } : undefined} />;
+              })()
             ) : (
               <span className="text-lg font-bold text-foreground">{spot.label}</span>
             )}
