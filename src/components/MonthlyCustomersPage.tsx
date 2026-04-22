@@ -1,12 +1,27 @@
-import { useState, useEffect } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { searchVehicleModels, VehicleModel } from "@/data/vehicle-models";
+
+const COLORS = [
+  { name: "Branco", value: "#fafafa" },
+  { name: "Preto", value: "#212121" },
+  { name: "Prata", value: "#9e9e9e" },
+  { name: "Cinza", value: "#757575" },
+  { name: "Vermelho", value: "#e53935" },
+  { name: "Azul", value: "#1e88e5" },
+  { name: "Verde", value: "#43a047" },
+  { name: "Amarelo", value: "#fdd835" },
+  { name: "Bege", value: "#d7ccc8" },
+  { name: "Marrom", value: "#6d4c41" },
+];
 
 interface MonthlyCustomer {
   id: string;
