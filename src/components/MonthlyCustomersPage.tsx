@@ -178,6 +178,16 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
 
   const formatCurrency = (v: number) => `R$ ${v.toFixed(2).replace(".", ",")}`;
 
+  const sendReceipt = (c: MonthlyCustomer) => {
+    if (!c.phone) {
+      toast.error("Telefone não cadastrado");
+      return;
+    }
+    const phone = c.phone.replace(/\D/g, "");
+    const message = `Olá ${c.name}, segue o comprovante de pagamento da sua mensalidade do veículo ${c.plate}. Obrigado!`;
+    window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <header className="bg-destructive text-destructive-foreground sticky top-0 z-10">
@@ -242,15 +252,6 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                 window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
               };
 
-              const handleSendReceipt = () => {
-                if (!c.phone) {
-                  toast.error("Telefone não cadastrado");
-                  return;
-                }
-                const phone = c.phone.replace(/\D/g, "");
-                const message = `Olá ${c.name}, segue o comprovante de pagamento da sua mensalidade do veículo ${c.plate}. Obrigado!`;
-                window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
-              };
 
               const openPayment = () => {
                 setSelectedCustomerForPayment(c);
@@ -316,15 +317,6 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                         title="Receber Pagamento"
                       >
                         <HandCoins className="h-6 w-6" />
-                      </Button>
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="h-10 w-10 bg-blue-50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600"
-                        onClick={handleSendReceipt}
-                        title="Enviar Comprovante"
-                      >
-                        <FileCheck className="h-5 w-5" />
                       </Button>
                     </div>
                     <div className="flex gap-2 justify-end">
@@ -560,6 +552,14 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                 <span className="text-xs font-bold uppercase">Cartão Crédito</span>
               </Button>
             </div>
+            <Button 
+              variant="outline" 
+              className="w-full mt-4 h-12 flex items-center justify-center gap-2 border-blue-200 hover:border-blue-500 hover:bg-blue-50 text-blue-600 font-bold uppercase"
+              onClick={() => selectedCustomerForPayment && sendReceipt(selectedCustomerForPayment)}
+            >
+              <FileCheck className="h-5 w-5" />
+              Enviar Comprovante
+            </Button>
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setPaymentDialogOpen(false)} className="uppercase font-bold">CANCELAR</Button>
