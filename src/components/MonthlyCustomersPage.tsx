@@ -518,7 +518,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 uppercase font-black">
-              <HandCoins className="h-5 w-5 text-amber-600" /> 
+              <HandCoins className="h-6 w-6 text-amber-600" /> 
               Registrar Pagamento
             </DialogTitle>
           </DialogHeader>
