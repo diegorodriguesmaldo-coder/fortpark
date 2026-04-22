@@ -114,10 +114,15 @@ const Index = () => {
     return (
       <CaixaPage
         onBack={() => setView("home")}
+        onMonthlyClick={() => setView("mensalistas")}
         occupiedSpots={stats.occupied}
         history={history}
       />
     );
+  }
+
+  if (view === "mensalistas") {
+    return <MonthlyCustomersPage onBack={() => setView("caixa")} />;
   }
 
   if (view === "admin") {
