@@ -16,6 +16,7 @@ import VehicleEntryPage from "@/components/VehicleEntryPage";
 import VehicleExitPage from "@/components/VehicleExitPage";
 import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
+import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
 import type { ParkingSpot } from "@/types/parking";
 
 type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
