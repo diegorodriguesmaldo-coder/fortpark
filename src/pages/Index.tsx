@@ -17,9 +17,10 @@ import VehicleExitPage from "@/components/VehicleExitPage";
 import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
 import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
+import ConfirmationPage from "@/components/ConfirmationPage";
 import type { ParkingSpot } from "@/types/parking";
 
-type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
+type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas" | "confirmation";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -32,6 +33,12 @@ const Index = () => {
   const [view, setView] = useState<View>("home");
   const [entryMode, setEntryMode] = useState<"entry" | "exit" | null>(null);
   const [controlNumber] = useState(() => Math.floor(10000 + Math.random() * 90000));
+  const [lastEntryDetails, setLastEntryDetails] = useState<{
+    procedimento: string;
+    data: string;
+    horario: string;
+    profissional: string;
+  } | null>(null);
 
   const handleEntrada = () => {
     setView("entrada");
@@ -89,7 +96,14 @@ const Index = () => {
           if (availableSpot) {
             registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
           }
-          setView("home");
+          
+          setLastEntryDetails({
+            procedimento: "Limpeza",
+            data: "22 de Abril de 2026",
+            horario: "10:00",
+            profissional: "Dr. Roberto"
+          });
+          setView("confirmation");
         }}
       />
     );
@@ -124,6 +138,16 @@ const Index = () => {
 
   if (view === "mensalistas") {
     return <MonthlyCustomersPage onBack={() => setView("caixa")} />;
+  }
+
+  if (view === "confirmation" && lastEntryDetails) {
+    return (
+      <ConfirmationPage
+        details={lastEntryDetails}
+        onBackToHome={() => setView("home")}
+        onViewAppointments={() => setView("home")}
+      />
+    );
   }
 
   if (view === "admin") {
