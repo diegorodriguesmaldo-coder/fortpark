@@ -25,10 +25,10 @@ export default function ConfirmationPage({ details, onBackToHome, onViewAppointm
       </header>
 
       <main className="flex-1 flex flex-col items-center px-6 py-12">
-        <div className="bg-success/20 p-4 rounded-full mb-6">
-          <CheckCircle2 className="h-20 w-20 text-success" />
+        <div className="bg-success p-4 rounded-full mb-6">
+          <CheckCircle2 className="h-20 w-20 text-white" />
         </div>
-        
+
         <h2 className="text-3xl font-bold text-foreground mb-8">Tudo certo!</h2>
 
         <div className="w-full max-w-sm bg-card rounded-2xl border shadow-sm p-6 space-y-4 mb-12">
