@@ -18,7 +18,7 @@ import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
 import type { ParkingSpot } from "@/types/parking";
 
-type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin";
+type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
 
 const Index = () => {
   const navigate = useNavigate();
