@@ -214,7 +214,12 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
               const dueDate = c.start_date ? new Date(c.start_date + 'T12:00:00') : new Date();
               const today = new Date();
               today.setHours(0, 0, 0, 0);
-              const isExpired = dueDate < today;
+              
+              const diffTime = dueDate.getTime() - today.getTime();
+              const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+              
+              const isLate = diffDays < 0;
+              const isNearDue = diffDays >= 0 && diffDays <= 7;
               
               const formattedDate = format(dueDate, 'dd/MM/yy');
 
