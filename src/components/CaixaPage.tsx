@@ -9,6 +9,7 @@ import { toast } from "@/hooks/use-toast";
 
 interface Props {
   onBack: () => void;
+  onMonthlyClick?: () => void;
   occupiedSpots: number;
   history: { plate: string; model: string; entryTime: Date; exitTime?: Date }[];
 }
