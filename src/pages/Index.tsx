@@ -96,7 +96,14 @@ const Index = () => {
           if (availableSpot) {
             registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
           }
-          setView("home");
+          
+          setLastEntryDetails({
+            procedimento: "Limpeza",
+            data: "22 de Abril de 2026",
+            horario: "10:00",
+            profissional: "Dr. Roberto"
+          });
+          setView("confirmation");
         }}
       />
     );
