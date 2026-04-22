@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon, HandCoins, FileCheck, Smartphone, Send, Wallet, CreditCard, Banknote, QrCode } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon, HandCoins, FileCheck, Smartphone, Send, Wallet, CreditCard, Banknote, QrCode, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -305,7 +305,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                       >
                         <div className="relative">
                           <Smartphone className="h-5 w-5" />
-                          <Send className="h-2.5 w-2.5 absolute -top-0.5 -right-0.5" />
+                          <Mail className="h-3 w-3 absolute -top-1 -right-1 text-green-600 fill-white" />
                         </div>
                       </Button>
                       <Button 
@@ -315,7 +315,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                         onClick={openPayment}
                         title="Receber Pagamento"
                       >
-                        <HandCoins className="h-5 w-5" />
+                        <HandCoins className="h-6 w-6" />
                       </Button>
                       <Button 
                         variant="ghost" 
@@ -518,7 +518,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 uppercase font-black">
-              <HandCoins className="h-5 w-5 text-amber-600" /> 
+              <HandCoins className="h-6 w-6 text-amber-600" /> 
               Registrar Pagamento
             </DialogTitle>
           </DialogHeader>
