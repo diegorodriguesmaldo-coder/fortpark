@@ -137,7 +137,7 @@ function CaixaMesPage({ onBack }: { onBack: () => void }) {
   );
 }
 
-export default function CaixaPage({ onBack, occupiedSpots, history }: Props) {
+export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, history }: Props) {
   const [subView, setSubView] = useState<"main" | "mes">("main");
   const [showExpenseForm, setShowExpenseForm] = useState(false);
   const [expenseDesc, setExpenseDesc] = useState("");
