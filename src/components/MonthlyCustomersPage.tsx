@@ -259,9 +259,8 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
               };
 
 
-              const openPayment = () => {
-                setSelectedCustomerForPayment(c);
-                setPaymentDialogOpen(true);
+              const onOpenPayment = () => {
+                openPayment(c);
               };
 
               return (
@@ -319,7 +318,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                         variant="ghost" 
                         size="icon" 
                         className="h-10 w-10 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-600"
-                        onClick={openPayment}
+                        onClick={onOpenPayment}
                         title="Receber Pagamento"
                       >
                         <HandCoins className="h-6 w-6" />
@@ -527,41 +526,73 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
             <div className="grid grid-cols-2 gap-3">
               <Button 
                 variant="outline" 
-                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
-                onClick={() => handlePayment("Dinheiro")}
+                className={cn(
+                  "h-16 flex flex-col gap-1 border-zinc-200 uppercase font-bold transition-all",
+                  selectedPaymentMethod === "Dinheiro" 
+                    ? "bg-green-600 text-white border-green-700 hover:bg-green-700" 
+                    : "hover:border-amber-500 hover:bg-amber-50"
+                )}
+                onClick={() => setSelectedPaymentMethod("Dinheiro")}
               >
-                <Banknote className="h-5 w-5 text-green-600" />
+                <Banknote className={cn("h-5 w-5", selectedPaymentMethod === "Dinheiro" ? "text-white" : "text-green-600")} />
                 <span className="text-xs font-bold uppercase">Dinheiro</span>
               </Button>
               <Button 
                 variant="outline" 
-                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
-                onClick={() => handlePayment("Pix")}
+                className={cn(
+                  "h-16 flex flex-col gap-1 border-zinc-200 uppercase font-bold transition-all",
+                  selectedPaymentMethod === "Pix" 
+                    ? "bg-blue-600 text-white border-blue-700 hover:bg-blue-700" 
+                    : "hover:border-amber-500 hover:bg-amber-50"
+                )}
+                onClick={() => setSelectedPaymentMethod("Pix")}
               >
-                <QrCode className="h-5 w-5 text-blue-600" />
+                <QrCode className={cn("h-5 w-5", selectedPaymentMethod === "Pix" ? "text-white" : "text-blue-600")} />
                 <span className="text-xs font-bold uppercase">Pix</span>
               </Button>
               <Button 
                 variant="outline" 
-                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
-                onClick={() => handlePayment("Débito")}
+                className={cn(
+                  "h-16 flex flex-col gap-1 border-zinc-200 uppercase font-bold transition-all",
+                  selectedPaymentMethod === "Débito" 
+                    ? "bg-zinc-800 text-white border-zinc-900 hover:bg-zinc-900" 
+                    : "hover:border-amber-500 hover:bg-amber-50"
+                )}
+                onClick={() => setSelectedPaymentMethod("Débito")}
               >
-                <CreditCard className="h-5 w-5 text-zinc-600" />
+                <CreditCard className={cn("h-5 w-5", selectedPaymentMethod === "Débito" ? "text-white" : "text-zinc-600")} />
                 <span className="text-xs font-bold uppercase">Cartão Débito</span>
               </Button>
               <Button 
                 variant="outline" 
-                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
-                onClick={() => handlePayment("Crédito")}
+                className={cn(
+                  "h-16 flex flex-col gap-1 border-zinc-200 uppercase font-bold transition-all",
+                  selectedPaymentMethod === "Crédito" 
+                    ? "bg-purple-600 text-white border-purple-700 hover:bg-purple-700" 
+                    : "hover:border-amber-500 hover:bg-amber-50"
+                )}
+                onClick={() => setSelectedPaymentMethod("Crédito")}
               >
-                <Wallet className="h-5 w-5 text-purple-600" />
+                <Wallet className={cn("h-5 w-5", selectedPaymentMethod === "Crédito" ? "text-white" : "text-purple-600")} />
                 <span className="text-xs font-bold uppercase">Cartão Crédito</span>
               </Button>
             </div>
             <Button 
               variant="outline" 
-              className="w-full mt-4 h-12 flex items-center justify-center gap-2 border-blue-200 hover:border-blue-500 hover:bg-blue-50 text-blue-600 font-bold uppercase"
-              onClick={() => selectedCustomerForPayment && sendReceipt(selectedCustomerForPayment)}
+              className={cn(
+                "w-full mt-4 h-12 flex items-center justify-center gap-2 font-bold uppercase transition-all",
+                selectedPaymentMethod 
+                  ? "bg-blue-600 text-white hover:bg-blue-700 border-blue-700" 
+                  : "border-blue-200 text-blue-600 hover:border-blue-500 hover:bg-blue-50"
+              )}
+              onClick={() => {
+                if (selectedCustomerForPayment && selectedPaymentMethod) {
+                  handlePayment(selectedPaymentMethod);
+                  sendReceipt(selectedCustomerForPayment);
+                } else {
+                  toast.error("Selecione um método de pagamento");
+                }
+              }}
             >
               <FileCheck className="h-5 w-5" />
               Enviar Comprovante
