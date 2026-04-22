@@ -56,6 +56,7 @@ const emptyForm = {
   category: "pequeno",
   monthly_price: 0,
   payment_day: 1,
+  start_date: new Date(),
   notes: "",
   is_active: true,
 };
