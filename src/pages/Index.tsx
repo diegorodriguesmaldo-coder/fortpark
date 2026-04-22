@@ -140,6 +140,16 @@ const Index = () => {
     return <MonthlyCustomersPage onBack={() => setView("caixa")} />;
   }
 
+  if (view === "confirmation" && lastEntryDetails) {
+    return (
+      <ConfirmationPage
+        details={lastEntryDetails}
+        onBackToHome={() => setView("home")}
+        onViewAppointments={() => setView("home")}
+      />
+    );
+  }
+
   if (view === "admin") {
     return <AdminPage onBack={() => setView("home")} />;
   }
