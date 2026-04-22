@@ -47,9 +47,8 @@ const emptyForm = {
   email: "",
   plate: "",
   model: "",
-  color: "",
+  color: "Branco",
   category: "pequeno",
-  spot_label: "",
   monthly_price: 0,
   payment_day: 1,
   notes: "",
@@ -68,6 +67,20 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  
+  // Model autocomplete
+  const [modelSuggestions, setModelSuggestions] = useState<VehicleModel[]>([]);
+  const [showModelSuggestions, setShowModelSuggestions] = useState(false);
+  const [showColorPicker, setShowColorPicker] = useState(false);
+  const modelInputRef = useRef<HTMLInputElement>(null);
+
+  const selectedColor = COLORS.find((c) => c.name === form.color) || COLORS[0];
+
+  useEffect(() => {
+    const results = searchVehicleModels(form.model);
+    setModelSuggestions(results);
+    setShowModelSuggestions(results.length > 0 && form.model.length >= 2);
+  }, [form.model]);
 
   const fetchCustomers = async () => {
     const { data, error } = await supabase
