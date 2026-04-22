@@ -180,29 +180,30 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
               const nextDue = new Date();
               if (c.payment_day) {
                 nextDue.setDate(c.payment_day);
-                if (nextDue < new Date()) {
+                // If the day has passed, show next month
+                if (nextDue.getDate() < new Date().getDate()) {
                   nextDue.setMonth(nextDue.getMonth() + 1);
                 }
               }
               const formattedDate = nextDue.toLocaleDateString('pt-BR');
 
               return (
-                <div key={c.id} className="bg-card border border-border rounded-lg p-4 flex items-center justify-between shadow-sm">
+                <div key={c.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
                   <div className="space-y-1">
-                    <h3 className="text-lg font-bold text-foreground leading-tight">{c.name}</h3>
+                    <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 leading-tight uppercase">{c.name}</h3>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-muted-foreground uppercase">
-                        {c.model || "VEÍCULO"} {c.plate}
+                      <span className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase">
+                        {c.model ? `${c.model} ` : ""}{c.plate}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className={`text-xs px-2 py-0.5 rounded font-bold ${c.is_active ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${c.is_active ? "bg-green-100 text-green-700" : "bg-zinc-100 text-zinc-500"}`}>
                         {c.is_active ? "Ativo" : "Inativo"}
                       </span>
                     </div>
                     <div className="space-y-0.5 mt-2">
-                      <p className="text-sm text-muted-foreground">
-                        Próximo Vecto.: <span className="font-medium">{formattedDate}</span>
+                      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                        Próximo Vecto.: <span className="font-bold text-zinc-700 dark:text-zinc-300">{formattedDate}</span>
                       </p>
                       <p className="text-sm font-bold text-green-600">
                         {formatCurrency(c.monthly_price)} - Pago
@@ -210,29 +211,19 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                     </div>
                   </div>
                   
-                  <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-2">
                     <Button 
                       variant="ghost" 
                       size="icon" 
-                      className="h-10 w-10 bg-muted hover:bg-muted/80 text-foreground"
+                      className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
                       onClick={() => handleEdit(c)}
                     >
                       <Pencil className="h-5 w-5" />
                     </Button>
-                    {c.phone && (
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="h-10 w-10 bg-green-50 hover:bg-green-100 text-green-600"
-                        onClick={() => window.open(`https://wa.me/55${c.phone?.replace(/\D/g, "")}`, "_blank")}
-                      >
-                        <Phone className="h-5 w-5" />
-                      </Button>
-                    )}
                     <Button 
                       variant="ghost" 
                       size="icon" 
-                      className="h-10 w-10 bg-red-50 hover:bg-red-100 text-destructive"
+                      className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
                       onClick={() => setDeleteId(c.id)}
                     >
                       <Trash2 className="h-5 w-5" />
