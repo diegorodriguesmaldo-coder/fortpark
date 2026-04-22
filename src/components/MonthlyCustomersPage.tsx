@@ -73,6 +73,8 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
+  const [selectedCustomerForPayment, setSelectedCustomerForPayment] = useState<MonthlyCustomer | null>(null);
   
   // Model autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<VehicleModel[]>([]);
