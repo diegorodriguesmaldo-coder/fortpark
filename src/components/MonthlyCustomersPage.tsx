@@ -1,12 +1,27 @@
-import { useState, useEffect } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { searchVehicleModels, VehicleModel } from "@/data/vehicle-models";
+
+const COLORS = [
+  { name: "Branco", value: "#fafafa" },
+  { name: "Preto", value: "#212121" },
+  { name: "Prata", value: "#9e9e9e" },
+  { name: "Cinza", value: "#757575" },
+  { name: "Vermelho", value: "#e53935" },
+  { name: "Azul", value: "#1e88e5" },
+  { name: "Verde", value: "#43a047" },
+  { name: "Amarelo", value: "#fdd835" },
+  { name: "Bege", value: "#d7ccc8" },
+  { name: "Marrom", value: "#6d4c41" },
+];
 
 interface MonthlyCustomer {
   id: string;
@@ -32,9 +47,8 @@ const emptyForm = {
   email: "",
   plate: "",
   model: "",
-  color: "",
+  color: "Branco",
   category: "pequeno",
-  spot_label: "",
   monthly_price: 0,
   payment_day: 1,
   notes: "",
@@ -53,6 +67,20 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  
+  // Model autocomplete
+  const [modelSuggestions, setModelSuggestions] = useState<VehicleModel[]>([]);
+  const [showModelSuggestions, setShowModelSuggestions] = useState(false);
+  const [showColorPicker, setShowColorPicker] = useState(false);
+  const modelInputRef = useRef<HTMLInputElement>(null);
+
+  const selectedColor = COLORS.find((c) => c.name === form.color) || COLORS[0];
+
+  useEffect(() => {
+    const results = searchVehicleModels(form.model);
+    setModelSuggestions(results);
+    setShowModelSuggestions(results.length > 0 && form.model.length >= 2);
+  }, [form.model]);
 
   const fetchCustomers = async () => {
     const { data, error } = await supabase
@@ -78,7 +106,6 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
       model: form.model || null,
       color: form.color || null,
       category: form.category,
-      spot_label: form.spot_label || null,
       monthly_price: form.monthly_price,
       payment_day: form.payment_day,
       notes: form.notes || null,
@@ -108,9 +135,8 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
       email: c.email || "",
       plate: c.plate,
       model: c.model || "",
-      color: c.color || "",
+      color: c.color || "Branco",
       category: c.category || "pequeno",
-      spot_label: c.spot_label || "",
       monthly_price: c.monthly_price,
       payment_day: c.payment_day ?? 1,
       notes: c.notes || "",
@@ -242,17 +268,105 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
           <DialogHeader>
             <DialogTitle>{editingId ? "Editar Mensalista" : "Novo Mensalista"}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div><Label>Nome *</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-            <div><Label>Placa *</Label><Input value={form.plate} onChange={(e) => setForm({ ...form, plate: e.target.value.toUpperCase() })} className="font-mono" /></div>
-            <div><Label>Modelo</Label><Input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} /></div>
-            <div><Label>Cor</Label><Input value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} /></div>
-            <div><Label>Telefone</Label><Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
-            <div><Label>Email</Label><Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-            <div><Label>Vaga fixa</Label><Input value={form.spot_label} onChange={(e) => setForm({ ...form, spot_label: e.target.value })} placeholder="Ex: A1" /></div>
-            <div><Label>Valor mensal (R$)</Label><Input type="number" step="0.01" value={form.monthly_price} onChange={(e) => setForm({ ...form, monthly_price: parseFloat(e.target.value) || 0 })} /></div>
-            <div><Label>Dia de vencimento</Label><Input type="number" min={1} max={31} value={form.payment_day} onChange={(e) => setForm({ ...form, payment_day: parseInt(e.target.value) || 1 })} /></div>
-            <div><Label>Observações</Label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label className="text-sm text-muted-foreground uppercase font-bold">Tipo de Veículo</Label>
+              <RadioGroup 
+                value={form.category} 
+                onValueChange={(v) => setForm({ ...form, category: v })} 
+                className="flex gap-4"
+              >
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="pequeno" id="carro" />
+                  <Label htmlFor="carro" className="cursor-pointer">Carro</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="moto" id="moto" />
+                  <Label htmlFor="moto" className="cursor-pointer">Moto</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="grande" id="caminhao" />
+                  <Label htmlFor="caminhao" className="cursor-pointer">Caminhão</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div><Label>Nome *</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-11" /></div>
+            <div><Label>Placa *</Label><Input value={form.plate} onChange={(e) => setForm({ ...form, plate: e.target.value.toUpperCase() })} className="font-mono h-11" /></div>
+            
+            <div className="relative">
+              <Label>Modelo</Label>
+              <Input 
+                ref={modelInputRef}
+                value={form.model} 
+                onChange={(e) => setForm({ ...form, model: e.target.value })} 
+                onFocus={() => { if (modelSuggestions.length > 0) setShowModelSuggestions(true); }}
+                onBlur={() => { setTimeout(() => setShowModelSuggestions(false), 200); }}
+                className="h-11"
+              />
+              {showModelSuggestions && (
+                <div className="absolute left-0 top-full mt-1 z-50 bg-card border border-border rounded-md shadow-lg max-h-[200px] overflow-y-auto w-full">
+                  {modelSuggestions.map((v) => (
+                    <button
+                      key={v.model}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setForm({ ...form, model: v.model, category: v.type === "moto" ? "moto" : "pequeno" });
+                        setShowModelSuggestions(false);
+                      }}
+                      className="flex items-center gap-2 w-full px-3 py-2 hover:bg-muted text-sm text-left"
+                    >
+                      <span className="text-foreground font-medium">{v.model}</span>
+                      <span className="text-muted-foreground text-xs ml-auto">
+                        {v.type === "moto" ? "Moto" : "Carro"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="relative">
+              <Label>Cor</Label>
+              <button
+                onClick={() => setShowColorPicker(!showColorPicker)}
+                className="flex items-center gap-2 w-full h-11 px-3 border border-input rounded-md bg-transparent"
+              >
+                <span
+                  className="w-5 h-5 rounded border border-border"
+                  style={{ backgroundColor: selectedColor.value }}
+                />
+                <span className="text-sm">{form.color}</span>
+                <ChevronDown className="h-4 w-4 ml-auto text-muted-foreground" />
+              </button>
+              {showColorPicker && (
+                <div className="absolute left-0 top-full mt-1 z-50 bg-card border border-border rounded-md shadow-lg p-2 w-full grid grid-cols-2 gap-1">
+                  {COLORS.map((c) => (
+                    <button
+                      key={c.name}
+                      onClick={() => { setForm({ ...form, color: c.name }); setShowColorPicker(false); }}
+                      className="flex items-center gap-2 w-full px-2 py-1.5 hover:bg-muted rounded text-sm"
+                    >
+                      <span className="w-4 h-4 rounded border border-border" style={{ backgroundColor: c.value }} />
+                      <span className="text-foreground">{c.name}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div><Label>Telefone</Label><Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="h-11" /></div>
+              <div><Label>Email</Label><Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="h-11" /></div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div><Label>Valor mensal (R$)</Label><Input type="number" step="0.01" value={form.monthly_price} onChange={(e) => setForm({ ...form, monthly_price: parseFloat(e.target.value) || 0 })} className="h-11" /></div>
+              <div><Label>Dia de vencimento</Label><Input type="number" min={1} max={31} value={form.payment_day} onChange={(e) => setForm({ ...form, payment_day: parseInt(e.target.value) || 1 })} className="h-11" /></div>
+            </div>
+
+            <div><Label>Observações</Label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="h-11" /></div>
+            
             <div className="flex items-center gap-2">
               <Switch checked={form.is_active} onCheckedChange={(v) => setForm({ ...form, is_active: v })} />
               <Label>Ativo</Label>
