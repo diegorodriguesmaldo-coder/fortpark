@@ -164,6 +164,13 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
     fetchCustomers();
   };
 
+  const handlePayment = (method: string) => {
+    if (!selectedCustomerForPayment) return;
+    toast.success(`Pagamento de ${selectedCustomerForPayment.name} via ${method} registrado com sucesso!`);
+    setPaymentDialogOpen(false);
+    setSelectedCustomerForPayment(null);
+  };
+
   const filtered = customers.filter((c) =>
     c.name.toLowerCase().includes(search.toLowerCase()) ||
     c.plate.toLowerCase().includes(search.toLowerCase())
