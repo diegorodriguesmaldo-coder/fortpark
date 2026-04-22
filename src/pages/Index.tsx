@@ -16,9 +16,10 @@ import VehicleEntryPage from "@/components/VehicleEntryPage";
 import VehicleExitPage from "@/components/VehicleExitPage";
 import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
+import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
 import type { ParkingSpot } from "@/types/parking";
 
-type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin";
+type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -114,10 +115,15 @@ const Index = () => {
     return (
       <CaixaPage
         onBack={() => setView("home")}
+        onMonthlyClick={() => setView("mensalistas")}
         occupiedSpots={stats.occupied}
         history={history}
       />
     );
+  }
+
+  if (view === "mensalistas") {
+    return <MonthlyCustomersPage onBack={() => setView("caixa")} />;
   }
 
   if (view === "admin") {

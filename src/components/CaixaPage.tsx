@@ -9,6 +9,7 @@ import { toast } from "@/hooks/use-toast";
 
 interface Props {
   onBack: () => void;
+  onMonthlyClick?: () => void;
   occupiedSpots: number;
   history: { plate: string; model: string; entryTime: Date; exitTime?: Date }[];
 }
@@ -136,7 +137,7 @@ function CaixaMesPage({ onBack }: { onBack: () => void }) {
   );
 }
 
-export default function CaixaPage({ onBack, occupiedSpots, history }: Props) {
+export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, history }: Props) {
   const [subView, setSubView] = useState<"main" | "mes">("main");
   const [showExpenseForm, setShowExpenseForm] = useState(false);
   const [expenseDesc, setExpenseDesc] = useState("");
@@ -354,7 +355,10 @@ export default function CaixaPage({ onBack, occupiedSpots, history }: Props) {
           </div>
         )}
 
-        <div className="rounded-lg bg-card border border-border p-4 space-y-2">
+        <div 
+          className="rounded-lg bg-card border border-border p-4 space-y-2 cursor-pointer hover:bg-accent/50 transition-colors"
+          onClick={onMonthlyClick}
+        >
           <h2 className="text-lg font-bold text-center mb-3">Controle de mensalistas</h2>
           <SummaryRowText label="Quantidade" value={String(monthlyStats.quantity)} />
           <SummaryRowText label="Em atraso" value={String(monthlyStats.late)} />
