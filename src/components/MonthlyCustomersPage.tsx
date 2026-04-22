@@ -305,7 +305,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                       >
                         <div className="relative">
                           <Smartphone className="h-5 w-5" />
-                          <Send className="h-2.5 w-2.5 absolute -top-0.5 -right-0.5" />
+                          <Mail className="h-3 w-3 absolute -top-1 -right-1 text-green-600 fill-white" />
                         </div>
                       </Button>
                       <Button 
@@ -315,7 +315,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                         onClick={openPayment}
                         title="Receber Pagamento"
                       >
-                        <HandCoins className="h-5 w-5" />
+                        <HandCoins className="h-6 w-6" />
                       </Button>
                       <Button 
                         variant="ghost" 
