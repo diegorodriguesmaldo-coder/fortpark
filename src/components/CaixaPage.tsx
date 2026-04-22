@@ -355,7 +355,10 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
           </div>
         )}
 
-        <div className="rounded-lg bg-card border border-border p-4 space-y-2">
+        <div 
+          className="rounded-lg bg-card border border-border p-4 space-y-2 cursor-pointer hover:bg-accent/50 transition-colors"
+          onClick={onMonthlyClick}
+        >
           <h2 className="text-lg font-bold text-center mb-3">Controle de mensalistas</h2>
           <SummaryRowText label="Quantidade" value={String(monthlyStats.quantity)} />
           <SummaryRowText label="Em atraso" value={String(monthlyStats.late)} />
