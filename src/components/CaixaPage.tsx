@@ -253,14 +253,15 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
         const late = data.filter((c) => {
           if (!c.start_date) return false;
           const dueDate = new Date(c.start_date + 'T12:00:00');
-          return dueDate < now;
+          const diffDays = Math.floor((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+          return diffDays < 0;
         }).length;
 
         const nextDue = data.filter((c) => {
           if (!c.start_date) return false;
           const dueDate = new Date(c.start_date + 'T12:00:00');
-          const diffDays = Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-          return diffDays >= 0 && diffDays <= 5;
+          const diffDays = Math.floor((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+          return diffDays >= 0 && diffDays <= 7;
         }).length;
 
         setMonthlyStats({

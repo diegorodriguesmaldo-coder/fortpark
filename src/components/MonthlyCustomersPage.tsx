@@ -214,7 +214,12 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
               const dueDate = c.start_date ? new Date(c.start_date + 'T12:00:00') : new Date();
               const today = new Date();
               today.setHours(0, 0, 0, 0);
-              const isExpired = dueDate < today;
+              
+              const diffTime = dueDate.getTime() - today.getTime();
+              const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+              
+              const isLate = diffDays < 0;
+              const isNearDue = diffDays >= 0 && diffDays <= 7;
               
               const formattedDate = format(dueDate, 'dd/MM/yy');
 
@@ -241,9 +246,14 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${c.is_active ? "bg-green-100 text-green-700" : "bg-zinc-100 text-zinc-500"}`}>
                         {c.is_active ? "Ativo" : "Inativo"}
                       </span>
-                      {isExpired && c.is_active && (
+                      {isLate && c.is_active && (
                         <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-red-100 text-red-700">
-                          Vencido
+                          Atrasado
+                        </span>
+                      )}
+                      {isNearDue && c.is_active && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-orange-100 text-orange-700">
+                          Próximo ao Vencimento
                         </span>
                       )}
                     </div>
@@ -251,8 +261,11 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                       <p className="text-sm text-zinc-500 dark:text-zinc-400">
                         Vencimento: <span className="font-bold text-zinc-700 dark:text-zinc-300">{formattedDate}</span>
                       </p>
-                      <p className={cn("text-sm font-bold", isExpired ? "text-red-600" : "text-green-600")}>
-                        {formatCurrency(c.monthly_price)} - {isExpired ? "Pendente" : "Pago"}
+                      <p className={cn(
+                        "text-sm font-bold", 
+                        isLate ? "text-red-600" : isNearDue ? "text-orange-600" : "text-green-600"
+                      )}>
+                        {formatCurrency(c.monthly_price)} - {isLate ? "Pendente" : "OK"}
                       </p>
                     </div>
                   </div>
