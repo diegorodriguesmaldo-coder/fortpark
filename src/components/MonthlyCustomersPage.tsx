@@ -235,6 +235,21 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                 window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
               };
 
+              const handleSendReceipt = () => {
+                if (!c.phone) {
+                  toast.error("Telefone não cadastrado");
+                  return;
+                }
+                const phone = c.phone.replace(/\D/g, "");
+                const message = `Olá ${c.name}, segue o comprovante de pagamento da sua mensalidade do veículo ${c.plate}. Obrigado!`;
+                window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
+              };
+
+              const openPayment = () => {
+                setSelectedCustomerForPayment(c);
+                setPaymentDialogOpen(true);
+              };
+
               return (
                 <div key={c.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
                   <div className="space-y-1">
