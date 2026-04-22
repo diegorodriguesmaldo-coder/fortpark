@@ -56,6 +56,7 @@ const emptyForm = {
   category: "pequeno",
   monthly_price: 0,
   payment_day: 1,
+  start_date: new Date(),
   notes: "",
   is_active: true,
 };
@@ -112,7 +113,8 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
       color: form.color || null,
       category: form.category,
       monthly_price: form.monthly_price,
-      payment_day: form.payment_day,
+      payment_day: form.start_date.getDate(),
+      start_date: format(form.start_date, 'yyyy-MM-dd'),
       notes: form.notes || null,
       is_active: form.is_active,
     };
@@ -144,6 +146,7 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
       category: c.category || "pequeno",
       monthly_price: c.monthly_price,
       payment_day: c.payment_day ?? 1,
+      start_date: c.start_date ? new Date(c.start_date + 'T12:00:00') : new Date(),
       notes: c.notes || "",
       is_active: c.is_active,
     });
@@ -208,15 +211,22 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
             </div>
           ) : (
             filtered.map((c) => {
-              const nextDue = new Date();
-              if (c.payment_day) {
-                nextDue.setDate(c.payment_day);
-                // If the day has passed, show next month
-                if (nextDue.getDate() < new Date().getDate()) {
-                  nextDue.setMonth(nextDue.getMonth() + 1);
+              const dueDate = c.start_date ? new Date(c.start_date + 'T12:00:00') : new Date();
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              const isExpired = dueDate < today;
+              
+              const formattedDate = format(dueDate, 'dd/MM/yy');
+
+              const handleWhatsApp = () => {
+                if (!c.phone) {
+                  toast.error("Telefone não cadastrado");
+                  return;
                 }
-              }
-              const formattedDate = nextDue.toLocaleDateString('pt-BR');
+                const phone = c.phone.replace(/\D/g, "");
+                const message = `Olá ${c.name}, informamos que sua mensalidade do veículo ${c.plate} venceu em ${formattedDate}. Por favor, realize o pagamento para continuar utilizando nossos serviços.`;
+                window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
+              };
 
               return (
                 <div key={c.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
@@ -231,18 +241,32 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${c.is_active ? "bg-green-100 text-green-700" : "bg-zinc-100 text-zinc-500"}`}>
                         {c.is_active ? "Ativo" : "Inativo"}
                       </span>
+                      {isExpired && c.is_active && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-red-100 text-red-700">
+                          Vencido
+                        </span>
+                      )}
                     </div>
                     <div className="space-y-0.5 mt-2">
                       <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                        Próximo Vecto.: <span className="font-bold text-zinc-700 dark:text-zinc-300">{formattedDate}</span>
+                        Vencimento: <span className="font-bold text-zinc-700 dark:text-zinc-300">{formattedDate}</span>
                       </p>
-                      <p className="text-sm font-bold text-green-600">
-                        {formatCurrency(c.monthly_price)} - Pago
+                      <p className={cn("text-sm font-bold", isExpired ? "text-red-600" : "text-green-600")}>
+                        {formatCurrency(c.monthly_price)} - {isExpired ? "Pendente" : "Pago"}
                       </p>
                     </div>
                   </div>
                   
                   <div className="flex flex-col gap-2">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-10 w-10 bg-green-50 dark:bg-green-950/30 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-600"
+                      onClick={handleWhatsApp}
+                      title="Enviar cobrança via WhatsApp"
+                    >
+                      <Phone className="h-5 w-5" />
+                    </Button>
                     <Button 
                       variant="ghost" 
                       size="icon" 
@@ -368,27 +392,27 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
             <div className="grid grid-cols-2 gap-3">
               <div><Label>Valor mensal (R$)</Label><Input type="number" step="0.01" value={form.monthly_price} onChange={(e) => setForm({ ...form, monthly_price: parseFloat(e.target.value) || 0 })} className="h-11" /></div>
               <div>
-                <Label>Dia de vencimento</Label>
+                <Label>Data de vencimento</Label>
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
                       variant={"outline"}
                       className={cn(
                         "w-full h-11 justify-start text-left font-normal border-input bg-background",
-                        !form.payment_day && "text-muted-foreground"
+                        !form.start_date && "text-muted-foreground"
                       )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
-                      {form.payment_day ? `Dia ${form.payment_day}` : <span>Selecione o dia</span>}
+                      {form.start_date ? format(form.start_date, 'dd/MM/yy') : <span>Selecione a data</span>}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
                       mode="single"
-                      selected={form.payment_day ? new Date(new Date().getFullYear(), new Date().getMonth(), form.payment_day) : undefined}
+                      selected={form.start_date}
                       onSelect={(date) => {
                         if (date) {
-                          setForm({ ...form, payment_day: date.getDate() });
+                          setForm({ ...form, start_date: date });
                         }
                       }}
                       initialFocus

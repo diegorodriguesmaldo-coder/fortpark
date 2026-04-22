@@ -248,13 +248,25 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
 
       if (!error && data) {
         const now = new Date();
-        const currentDay = now.getDate();
+        now.setHours(0, 0, 0, 0);
+        
+        const late = data.filter((c) => {
+          if (!c.start_date) return false;
+          const dueDate = new Date(c.start_date + 'T12:00:00');
+          return dueDate < now;
+        }).length;
+
+        const nextDue = data.filter((c) => {
+          if (!c.start_date) return false;
+          const dueDate = new Date(c.start_date + 'T12:00:00');
+          const diffDays = Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+          return diffDays >= 0 && diffDays <= 5;
+        }).length;
+
         setMonthlyStats({
           quantity: data.length,
-          late: data.filter((c) => c.payment_day && c.payment_day < currentDay).length,
-          nextDue: data.filter(
-            (c) => c.payment_day && c.payment_day >= currentDay && c.payment_day <= currentDay + 5
-          ).length,
+          late,
+          nextDue,
           toReceive: data.reduce((sum, c) => sum + (c.monthly_price || 0), 0),
           received30: 0,
         });
