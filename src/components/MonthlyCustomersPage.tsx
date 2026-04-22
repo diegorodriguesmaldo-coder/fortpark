@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -137,68 +137,104 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <header className="bg-destructive text-destructive-foreground">
-        <div className="flex items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" onClick={onBack} className="text-destructive-foreground hover:bg-destructive/80">
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <h1 className="text-xl font-bold">Mensalistas</h1>
-          </div>
-          <Button variant="ghost" size="icon" className="text-destructive-foreground hover:bg-destructive/80" onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }}>
-            <Plus className="h-5 w-5" />
+      <header className="bg-destructive text-destructive-foreground sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-3 flex items-center gap-3">
+          <Button variant="ghost" size="icon" onClick={onBack} className="text-destructive-foreground hover:bg-destructive/80 p-0 h-auto w-auto">
+            <ArrowLeft className="h-6 w-6" />
           </Button>
+          <h1 className="text-xl font-bold uppercase">Mensalistas</h1>
         </div>
       </header>
 
-      {/* Search */}
-      <div className="px-4 py-2 border-b border-border">
-        <Input placeholder="Buscar por nome ou placa..." value={search} onChange={(e) => setSearch(e.target.value)} />
-      </div>
-
-      <div className="flex-1 overflow-y-auto">
-        {loading ? (
-          <div className="flex items-center justify-center py-16 text-muted-foreground">Carregando...</div>
-        ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-2">
-            <p>Nenhum mensalista encontrado</p>
-            <Button variant="destructive" onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }}>
-              <Plus className="h-4 w-4 mr-2" /> Cadastrar Mensalista
-            </Button>
+      <main className="container mx-auto px-4 py-4 space-y-4">
+        {/* Search and Cadastrar */}
+        <div className="space-y-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input 
+              placeholder="Pesquisar..." 
+              value={search} 
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 h-12 text-base border-border bg-card"
+            />
           </div>
-        ) : (
-          filtered.map((c) => (
-            <div key={c.id} className="border-b border-border px-4 py-3">
-              <div className="flex items-start justify-between">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="text-base font-bold text-foreground">{c.name}</p>
-                    {!c.is_active && <span className="text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded">Inativo</span>}
-                  </div>
-                  <p className="text-sm font-mono font-bold text-foreground">{c.plate}</p>
-                  {c.model && <p className="text-sm text-muted-foreground">{c.model} {c.color && `- ${c.color}`}</p>}
-                  {c.spot_label && <p className="text-sm text-muted-foreground">Vaga: {c.spot_label}</p>}
-                  <p className="text-sm font-bold text-destructive mt-1">{formatCurrency(c.monthly_price)}/mês</p>
-                  <p className="text-xs text-muted-foreground">Vencimento dia {c.payment_day}</p>
-                </div>
-                <div className="flex flex-col gap-1 shrink-0 ml-2">
-                  {c.phone && (
-                    <Button variant="ghost" size="icon" className="h-9 w-9 text-green-600" onClick={() => window.open(`https://wa.me/55${c.phone?.replace(/\D/g, "")}`, "_blank")}>
-                      <Phone className="h-4 w-4" />
-                    </Button>
-                  )}
-                  <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => handleEdit(c)}>
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-9 w-9 text-destructive" onClick={() => setDeleteId(c.id)}>
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
+          
+          <Button 
+            className="w-full h-12 text-base font-bold uppercase" 
+            variant="destructive"
+            onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }}
+          >
+            Cadastrar
+          </Button>
+        </div>
+
+        <div className="space-y-3">
+          {loading ? (
+            <div className="flex items-center justify-center py-16 text-muted-foreground">Carregando...</div>
+          ) : filtered.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+              <p>Nenhum mensalista encontrado</p>
             </div>
-          ))
-        )}
-      </div>
+          ) : (
+            filtered.map((c) => {
+              const nextDue = new Date();
+              if (c.payment_day) {
+                nextDue.setDate(c.payment_day);
+                // If the day has passed, show next month
+                if (nextDue.getDate() < new Date().getDate()) {
+                  nextDue.setMonth(nextDue.getMonth() + 1);
+                }
+              }
+              const formattedDate = nextDue.toLocaleDateString('pt-BR');
+
+              return (
+                <div key={c.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 leading-tight uppercase">{c.name}</h3>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase">
+                        {c.model ? `${c.model} ` : ""}{c.plate}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${c.is_active ? "bg-green-100 text-green-700" : "bg-zinc-100 text-zinc-500"}`}>
+                        {c.is_active ? "Ativo" : "Inativo"}
+                      </span>
+                    </div>
+                    <div className="space-y-0.5 mt-2">
+                      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                        Próximo Vecto.: <span className="font-bold text-zinc-700 dark:text-zinc-300">{formattedDate}</span>
+                      </p>
+                      <p className="text-sm font-bold text-green-600">
+                        {formatCurrency(c.monthly_price)} - Pago
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex flex-col gap-2">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
+                      onClick={() => handleEdit(c)}
+                    >
+                      <Pencil className="h-5 w-5" />
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
+                      onClick={() => setDeleteId(c.id)}
+                    >
+                      <Trash2 className="h-5 w-5" />
+                    </Button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </main>
 
       {/* Form Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
