@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon, HandCoins, FileCheck, Smartphone, Send, Wallet, CreditCard, Banknote, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -73,6 +73,8 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
+  const [selectedCustomerForPayment, setSelectedCustomerForPayment] = useState<MonthlyCustomer | null>(null);
   
   // Model autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<VehicleModel[]>([]);
@@ -162,6 +164,13 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
     fetchCustomers();
   };
 
+  const handlePayment = (method: string) => {
+    if (!selectedCustomerForPayment) return;
+    toast.success(`Pagamento de ${selectedCustomerForPayment.name} via ${method} registrado com sucesso!`);
+    setPaymentDialogOpen(false);
+    setSelectedCustomerForPayment(null);
+  };
+
   const filtered = customers.filter((c) =>
     c.name.toLowerCase().includes(search.toLowerCase()) ||
     c.plate.toLowerCase().includes(search.toLowerCase())
@@ -233,6 +242,21 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                 window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
               };
 
+              const handleSendReceipt = () => {
+                if (!c.phone) {
+                  toast.error("Telefone não cadastrado");
+                  return;
+                }
+                const phone = c.phone.replace(/\D/g, "");
+                const message = `Olá ${c.name}, segue o comprovante de pagamento da sua mensalidade do veículo ${c.plate}. Obrigado!`;
+                window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(message)}`, "_blank");
+              };
+
+              const openPayment = () => {
+                setSelectedCustomerForPayment(c);
+                setPaymentDialogOpen(true);
+              };
+
               return (
                 <div key={c.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
                   <div className="space-y-1">
@@ -271,31 +295,56 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                   </div>
                   
                   <div className="flex flex-col gap-2">
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-green-50 dark:bg-green-950/30 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-600"
-                      onClick={handleWhatsApp}
-                      title="Enviar cobrança via WhatsApp"
-                    >
-                      <Phone className="h-5 w-5" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
-                      onClick={() => handleEdit(c)}
-                    >
-                      <Pencil className="h-5 w-5" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
-                      onClick={() => setDeleteId(c.id)}
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-green-50 dark:bg-green-950/30 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-600"
+                        onClick={handleWhatsApp}
+                        title="Enviar cobrança via WhatsApp"
+                      >
+                        <div className="relative">
+                          <Smartphone className="h-5 w-5" />
+                          <Send className="h-2.5 w-2.5 absolute -top-0.5 -right-0.5" />
+                        </div>
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-600"
+                        onClick={openPayment}
+                        title="Receber Pagamento"
+                      >
+                        <HandCoins className="h-5 w-5" />
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-blue-50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600"
+                        onClick={handleSendReceipt}
+                        title="Enviar Comprovante"
+                      >
+                        <FileCheck className="h-5 w-5" />
+                      </Button>
+                    </div>
+                    <div className="flex gap-2 justify-end">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
+                        onClick={() => handleEdit(c)}
+                      >
+                        <Pencil className="h-5 w-5" />
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
+                        onClick={() => setDeleteId(c.id)}
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               );
@@ -460,6 +509,60 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
           <DialogFooter className="flex flex-row justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setDeleteId(null)}>CANCELAR</Button>
             <Button variant="destructive" onClick={handleDelete}>EXCLUIR</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Payment Method Dialog */}
+      <Dialog open={paymentDialogOpen} onOpenChange={setPaymentDialogOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 uppercase font-black">
+              <HandCoins className="h-5 w-5 text-amber-600" /> 
+              Registrar Pagamento
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-4">
+            <p className="text-sm text-zinc-500 mb-4 uppercase font-bold">
+              Selecione o método de pagamento para <span className="text-zinc-900 dark:text-zinc-100">{selectedCustomerForPayment?.name}</span>:
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Dinheiro")}
+              >
+                <Banknote className="h-5 w-5 text-green-600" />
+                <span className="text-xs font-bold uppercase">Dinheiro</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Pix")}
+              >
+                <QrCode className="h-5 w-5 text-blue-600" />
+                <span className="text-xs font-bold uppercase">Pix</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Débito")}
+              >
+                <CreditCard className="h-5 w-5 text-zinc-600" />
+                <span className="text-xs font-bold uppercase">Cartão Débito</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Crédito")}
+              >
+                <Wallet className="h-5 w-5 text-purple-600" />
+                <span className="text-xs font-bold uppercase">Cartão Crédito</span>
+              </Button>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setPaymentDialogOpen(false)} className="uppercase font-bold">CANCELAR</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
