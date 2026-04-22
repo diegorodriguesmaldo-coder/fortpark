@@ -33,6 +33,12 @@ const Index = () => {
   const [view, setView] = useState<View>("home");
   const [entryMode, setEntryMode] = useState<"entry" | "exit" | null>(null);
   const [controlNumber] = useState(() => Math.floor(10000 + Math.random() * 90000));
+  const [lastEntryDetails, setLastEntryDetails] = useState<{
+    procedimento: string;
+    data: string;
+    horario: string;
+    profissional: string;
+  } | null>(null);
 
   const handleEntrada = () => {
     setView("entrada");
