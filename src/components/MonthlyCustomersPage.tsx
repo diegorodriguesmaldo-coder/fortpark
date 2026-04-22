@@ -166,10 +166,15 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
   };
 
   const handlePayment = (method: string) => {
-    if (!selectedCustomerForPayment) return;
+    if (!selectedCustomerForPayment || !method) return;
     toast.success(`Pagamento de ${selectedCustomerForPayment.name} via ${method} registrado com sucesso!`);
-    setPaymentDialogOpen(false);
-    setSelectedCustomerForPayment(null);
+    // Not closing dialog as requested
+  };
+
+  const openPayment = (customer: MonthlyCustomer) => {
+    setSelectedCustomerForPayment(customer);
+    setSelectedPaymentMethod(null);
+    setPaymentDialogOpen(true);
   };
 
   const filtered = customers.filter((c) =>
