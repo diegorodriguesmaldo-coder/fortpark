@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon, HandCoins, FileCheck, Smartphone, Send, Wallet, CreditCard, Banknote, QrCode } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, Phone, Search, ChevronDown, CalendarIcon, HandCoins, FileCheck, Smartphone, Send, Wallet, CreditCard, Banknote, QrCode, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
