@@ -288,31 +288,56 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
                   </div>
                   
                   <div className="flex flex-col gap-2">
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-green-50 dark:bg-green-950/30 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-600"
-                      onClick={handleWhatsApp}
-                      title="Enviar cobrança via WhatsApp"
-                    >
-                      <Phone className="h-5 w-5" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
-                      onClick={() => handleEdit(c)}
-                    >
-                      <Pencil className="h-5 w-5" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
-                      onClick={() => setDeleteId(c.id)}
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-green-50 dark:bg-green-950/30 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-600"
+                        onClick={handleWhatsApp}
+                        title="Enviar cobrança via WhatsApp"
+                      >
+                        <div className="relative">
+                          <Smartphone className="h-5 w-5" />
+                          <Send className="h-2.5 w-2.5 absolute -top-0.5 -right-0.5" />
+                        </div>
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-600"
+                        onClick={openPayment}
+                        title="Receber Pagamento"
+                      >
+                        <HandCoins className="h-5 w-5" />
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-blue-50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600"
+                        onClick={handleSendReceipt}
+                        title="Enviar Comprovante"
+                      >
+                        <FileCheck className="h-5 w-5" />
+                      </Button>
+                    </div>
+                    <div className="flex gap-2 justify-end">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
+                        onClick={() => handleEdit(c)}
+                      >
+                        <Pencil className="h-5 w-5" />
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-destructive"
+                        onClick={() => setDeleteId(c.id)}
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               );
