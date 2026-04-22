@@ -367,7 +367,36 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
 
             <div className="grid grid-cols-2 gap-3">
               <div><Label>Valor mensal (R$)</Label><Input type="number" step="0.01" value={form.monthly_price} onChange={(e) => setForm({ ...form, monthly_price: parseFloat(e.target.value) || 0 })} className="h-11" /></div>
-              <div><Label>Dia de vencimento</Label><Input type="number" min={1} max={31} value={form.payment_day} onChange={(e) => setForm({ ...form, payment_day: parseInt(e.target.value) || 1 })} className="h-11" /></div>
+              <div>
+                <Label>Dia de vencimento</Label>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={"outline"}
+                      className={cn(
+                        "w-full h-11 justify-start text-left font-normal border-input bg-background",
+                        !form.payment_day && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {form.payment_day ? `Dia ${form.payment_day}` : <span>Selecione o dia</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={form.payment_day ? new Date(new Date().getFullYear(), new Date().getMonth(), form.payment_day) : undefined}
+                      onSelect={(date) => {
+                        if (date) {
+                          setForm({ ...form, payment_day: date.getDate() });
+                        }
+                      }}
+                      initialFocus
+                      locale={ptBR}
+                    />
+                  </PopoverContent>
+                </Popover>
+              </div>
             </div>
 
             <div><Label>Observações</Label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="h-11" /></div>
