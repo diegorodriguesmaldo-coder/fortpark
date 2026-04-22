@@ -17,9 +17,10 @@ import VehicleExitPage from "@/components/VehicleExitPage";
 import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
 import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
+import ConfirmationPage from "@/components/ConfirmationPage";
 import type { ParkingSpot } from "@/types/parking";
 
-type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
+type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas" | "confirmation";
 
 const Index = () => {
   const navigate = useNavigate();
