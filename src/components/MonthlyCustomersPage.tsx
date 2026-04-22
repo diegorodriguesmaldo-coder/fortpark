@@ -512,6 +512,60 @@ export default function MonthlyCustomersPage({ onBack }: MonthlyCustomersPagePro
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      
+      {/* Payment Method Dialog */}
+      <Dialog open={paymentDialogOpen} onOpenChange={setPaymentDialogOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 uppercase font-black">
+              <HandCoins className="h-5 w-5 text-amber-600" /> 
+              Registrar Pagamento
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-4">
+            <p className="text-sm text-zinc-500 mb-4 uppercase font-bold">
+              Selecione o método de pagamento para <span className="text-zinc-900 dark:text-zinc-100">{selectedCustomerForPayment?.name}</span>:
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Dinheiro")}
+              >
+                <Banknote className="h-5 w-5 text-green-600" />
+                <span className="text-xs font-bold uppercase">Dinheiro</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Pix")}
+              >
+                <QrCode className="h-5 w-5 text-blue-600" />
+                <span className="text-xs font-bold uppercase">Pix</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Débito")}
+              >
+                <CreditCard className="h-5 w-5 text-zinc-600" />
+                <span className="text-xs font-bold uppercase">Cartão Débito</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-16 flex flex-col gap-1 border-zinc-200 hover:border-amber-500 hover:bg-amber-50"
+                onClick={() => handlePayment("Crédito")}
+              >
+                <Wallet className="h-5 w-5 text-purple-600" />
+                <span className="text-xs font-bold uppercase">Cartão Crédito</span>
+              </Button>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setPaymentDialogOpen(false)} className="uppercase font-bold">CANCELAR</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
