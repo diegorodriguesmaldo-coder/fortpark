@@ -39,6 +39,30 @@ export function useCustomerLookup() {
     }
   }, []);
 
+  const searchCustomersByPlate = useCallback(async (query: string): Promise<CustomerData[]> => {
+    if (!query || query.length < 2) return [];
+    try {
+      const { data, error } = await supabase
+        .from("customers")
+        .select("*")
+        .ilike("plate", `%${query.toUpperCase()}%`)
+        .limit(5);
+
+      if (error || !data) return [];
+      return data.map(d => ({
+        plate: d.plate,
+        model: d.model,
+        color: d.color,
+        name: d.name,
+        phone: d.phone,
+        category: d.category,
+      }));
+    } catch {
+      return [];
+    }
+  }, []);
+
+
   const saveCustomer = useCallback(async (customer: CustomerData) => {
     const { error } = await supabase
       .from("customers")
@@ -56,5 +80,5 @@ export function useCustomerLookup() {
     if (error) console.error("Error saving customer:", error);
   }, []);
 
-  return { lookupByPlate, saveCustomer, loading };
+  return { lookupByPlate, searchCustomersByPlate, saveCustomer, loading };
 }

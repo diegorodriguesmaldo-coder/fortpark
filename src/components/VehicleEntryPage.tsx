@@ -50,31 +50,61 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
   const [printTicket, setPrintTicket] = useState(false);
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
 
-  // Model autocomplete
+  // Suggestions autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<ReturnType<typeof searchVehicleModels>>([]);
   const [showModelSuggestions, setShowModelSuggestions] = useState(false);
+  const [plateSuggestions, setPlateSuggestions] = useState<any[]>([]);
+  const [showPlateSuggestions, setShowPlateSuggestions] = useState(false);
   const modelInputRef = useRef<HTMLInputElement>(null);
 
   // Customer lookup
-  const { lookupByPlate, saveCustomer, loading: lookupLoading } = useCustomerLookup();
+  const { lookupByPlate, searchCustomersByPlate, saveCustomer, loading: lookupLoading } = useCustomerLookup();
   const lookupTimeoutRef = useRef<NodeJS.Timeout>();
+  const plateSearchTimeoutRef = useRef<NodeJS.Timeout>();
+
 
   const selectedColor = COLORS.find((c) => c.name === color) || COLORS[0];
 
-  // Auto-lookup customer when plate changes
+  const [isSelectingSuggestion, setIsSelectingSuggestion] = useState(false);
+
+  const fillCustomerData = (customer: any) => {
+    setIsSelectingSuggestion(true);
+    setIsReturningCustomer(true);
+    if (customer.model) setModel(customer.model);
+    if (customer.color) setColor(customer.color);
+    if (customer.name) setName(customer.name);
+    if (customer.phone) setPhone(customer.phone);
+    if (customer.category) setCategory(customer.category);
+    setPlate(customer.plate);
+    setPlateSuggestions([]);
+    setShowPlateSuggestions(false);
+    // Reset the flag after a short delay
+    setTimeout(() => setIsSelectingSuggestion(false), 500);
+  };
+
+
+  // Auto-lookup customer and search suggestions when plate changes
   useEffect(() => {
+    if (isSelectingSuggestion) return;
     if (lookupTimeoutRef.current) clearTimeout(lookupTimeoutRef.current);
+    if (plateSearchTimeoutRef.current) clearTimeout(plateSearchTimeoutRef.current);
+
+    if (plate.length >= 2) {
+      plateSearchTimeoutRef.current = setTimeout(async () => {
+        const results = await searchCustomersByPlate(plate);
+        setPlateSuggestions(results);
+        setShowPlateSuggestions(results.length > 0);
+      }, 300);
+    } else {
+      setPlateSuggestions([]);
+      setShowPlateSuggestions(false);
+    }
 
     if (plate.length >= 7) {
       lookupTimeoutRef.current = setTimeout(async () => {
         const customer = await lookupByPlate(plate);
         if (customer) {
-          setIsReturningCustomer(true);
-          if (customer.model) setModel(customer.model);
-          if (customer.color) setColor(customer.color);
-          if (customer.name) setName(customer.name);
-          if (customer.phone) setPhone(customer.phone);
-          if (customer.category) setCategory(customer.category);
+          fillCustomerData(customer);
           toast.success("Cliente encontrado! Dados preenchidos automaticamente.");
         } else {
           setIsReturningCustomer(false);
@@ -86,8 +116,10 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
 
     return () => {
       if (lookupTimeoutRef.current) clearTimeout(lookupTimeoutRef.current);
+      if (plateSearchTimeoutRef.current) clearTimeout(plateSearchTimeoutRef.current);
     };
-  }, [plate, lookupByPlate]);
+  }, [plate, lookupByPlate, searchCustomersByPlate]);
+
 
   // Model autocomplete
   useEffect(() => {
@@ -166,8 +198,30 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                 placeholder="Placa"
                 value={plate}
                 onChange={(e) => setPlate(e.target.value.toUpperCase())}
+                onBlur={() => {
+                  // Delay to allow click on suggestion
+                  setTimeout(() => setShowPlateSuggestions(false), 200);
+                }}
                 className="text-xl uppercase border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
               />
+              {showPlateSuggestions && (
+                <div className="absolute left-0 top-full mt-1 z-20 bg-card border border-border rounded-md shadow-lg max-h-[200px] overflow-y-auto w-full">
+                  {plateSuggestions.map((customer) => (
+                    <button
+                      key={customer.plate}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => fillCustomerData(customer)}
+                      className="flex flex-col w-full px-3 py-2 hover:bg-muted text-sm text-left"
+                    >
+                      <span className="text-foreground font-bold">{customer.plate}</span>
+                      <div className="flex justify-between text-muted-foreground text-xs">
+                        <span>{customer.model} {customer.color}</span>
+                        <span>{customer.name}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
               {lookupLoading && (
                 <Loader2 className="absolute right-0 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
               )}
@@ -176,6 +230,7 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                   ✓ Cliente
                 </span>
               )}
+
             </div>
           </div>
 
