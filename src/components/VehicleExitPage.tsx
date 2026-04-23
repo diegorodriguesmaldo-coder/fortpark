@@ -129,8 +129,17 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
     if (vehicle.phone?.trim() && !printReceipt) {
       sendWhatsAppReceipt(vehicle.phone);
     }
-    onConfirmExit(spot.id, total, paymentMethod);
+    
+    if (printReceipt) {
+      setTimeout(() => {
+        triggerPrint();
+        onConfirmExit(spot.id, total, paymentMethod);
+      }, 500);
+    } else {
+      onConfirmExit(spot.id, total, paymentMethod);
+    }
   };
+
 
 
   return (
