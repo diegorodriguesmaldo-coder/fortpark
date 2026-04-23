@@ -347,8 +347,8 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
             <h2 className="text-lg font-bold">QR Code</h2>
             <div className="space-y-3">
               <div className="flex gap-2">
-                <Input placeholder="" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+                <Input defaultValue="QR Code" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
               <p className="text-sm text-muted-foreground leading-snug italic">
                 Informe o código para gerar o QR Code de pagamento via PIX a ser apresentado ao cliente
@@ -523,6 +523,123 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
                 </div>
                 <Switch defaultChecked />
               </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir forma de cobrança/convênio</h3>
+                  <p className="text-sm text-muted-foreground">Habilita a impressão da forma de cobrança e convênio no comprovante</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Não imprimir QR Code</h3>
+                  <p className="text-sm text-muted-foreground">Desativa a impressão do QR Code no ticket de entrada</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Não imprimir a tolerância</h3>
+                  <p className="text-sm text-muted-foreground">Desativa a impressão do tempo de tolerância no ticket de entrada</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Tamanho da fonte: modelo do veículo</h3>
+                  <p className="text-sm text-muted-foreground">Aumenta o tamanho da fonte do modelo do veículo no ticket</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir avarias no comprovante</h3>
+                  <p className="text-sm text-muted-foreground">Habilita a impressão do registro de avarias no comprovante</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Adicionar CPF/CNPJ do cliente</h3>
+                  <p className="text-sm text-muted-foreground">Permite adicionar o CPF ou CNPJ do cliente no comprovante</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* Business Info Section */}
+          <section className="space-y-8 pb-10">
+            <div className="space-y-3">
+              <Label className="text-lg font-bold">Endereço:</Label>
+              <div className="flex gap-2">
+                <Input defaultValue="Av. Nogueira Padilha, 2524" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <Label className="text-lg font-bold">Telefone:</Label>
+              <div className="flex gap-2">
+                <Input defaultValue="(15) 99651-7303" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
+              </div>
+              <RadioGroup defaultValue="whatsapp" className="flex flex-row gap-6 mt-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="phone" id="info-phone" />
+                  <Label htmlFor="info-phone" className="font-medium">Telefone</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="whatsapp" id="info-whatsapp" />
+                  <Label htmlFor="info-whatsapp" className="font-medium">WhatsApp</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="text-lg font-bold">CNPJ:</Label>
+              <div className="flex gap-2">
+                <Input defaultValue="21078014000106" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="text-lg font-bold">Texto livre (recibo entrada):</Label>
+              <textarea 
+                className="w-full min-h-[120px] p-3 rounded-md border border-input bg-background text-sm font-mono"
+                defaultValue={`<<<<<Funcionamento>>>>>
+Seg à Sex - 06:30 às 00:00
+Sábado - 07:30 às 18:00
+Domingo - Fechado`}
+              />
+              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="text-lg font-bold">Texto boas-vindas:</Label>
+              <div className="flex gap-2">
+                <Input defaultValue=">>>> Bem-vindo(a)! <<<<" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="text-lg font-bold">Texto comprovante:</Label>
+              <textarea 
+                className="w-full min-h-[100px] p-3 rounded-md border border-input bg-background text-sm font-mono"
+                defaultValue={`"...Para o homem é impossível, mas para Deus todas as coisas são possíveis".
+Mateus 19:26`}
+              />
+              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
             </div>
           </section>
         </div>
@@ -530,3 +647,4 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
     </div>
   );
 }
+
