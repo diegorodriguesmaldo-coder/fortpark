@@ -6,6 +6,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import type { ParkingSpot } from "@/types/parking";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface Props {
   spot: ParkingSpot;
@@ -16,6 +18,14 @@ interface Props {
 
 type PaymentMethod = "especie" | "debito" | "credito" | "pix";
 
+interface PricingRule {
+  category: string;
+  charge_type: string;
+  first_hour_price: number;
+  additional_hour_price: number;
+  daily_max_price: number | null;
+}
+
 export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirmExit }: Props) {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("especie");
   const [valorRecebido, setValorRecebido] = useState("");
@@ -23,8 +33,28 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
   const [printReceipt, setPrintReceipt] = useState(false);
   const [elapsed, setElapsed] = useState("");
   const [total, setTotal] = useState(0);
+  const [pricingRule, setPricingRule] = useState<PricingRule | null>(null);
 
   const vehicle = spot.vehicle!;
+
+  useEffect(() => {
+    const fetchPricingRule = async () => {
+      const { data, error } = await supabase
+        .from("pricing_rules")
+        .select("category, charge_type, first_hour_price, additional_hour_price, daily_max_price")
+        .eq("category", vehicle.category || "pequeno")
+        .eq("is_active", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Error fetching pricing rule:", error);
+        toast.error("Erro ao buscar regras de preço");
+        return;
+      }
+      if (data) setPricingRule(data as PricingRule);
+    };
+    fetchPricingRule();
+  }, [vehicle.category]);
 
   useEffect(() => {
     const calc = () => {
@@ -35,14 +65,31 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
       const secs = Math.floor((diff % 60000) / 1000);
       const pad = (n: number) => String(n).padStart(2, "0");
       setElapsed(`${pad(hrs)}:${pad(mins)}:${pad(secs)}`);
-      // R$10 primeira hora + R$5 por hora adicional
-      const totalHrs = Math.ceil(diff / 3600000) || 1;
-      setTotal(10 + Math.max(0, totalHrs - 1) * 5);
+      
+      if (!pricingRule) {
+        // Fallback or still loading
+        const totalHrs = Math.ceil(diff / 3600000) || 1;
+        setTotal(10 + Math.max(0, totalHrs - 1) * 5);
+        return;
+      }
+
+      let calculatedTotal = 0;
+      if (pricingRule.charge_type === "rotativo") {
+        const totalHrs = Math.ceil(diff / 3600000) || 1;
+        calculatedTotal = pricingRule.first_hour_price + Math.max(0, totalHrs - 1) * pricingRule.additional_hour_price;
+        if (pricingRule.daily_max_price && pricingRule.daily_max_price > 0) {
+          calculatedTotal = Math.min(calculatedTotal, pricingRule.daily_max_price);
+        }
+      } else {
+        // diaria ou meia_diaria - use o valor fixo salvo em daily_max_price
+        calculatedTotal = pricingRule.daily_max_price || 0;
+      }
+      setTotal(calculatedTotal);
     };
     calc();
     const id = setInterval(calc, 1000);
     return () => clearInterval(id);
-  }, [vehicle.entryTime]);
+  }, [vehicle.entryTime, pricingRule]);
 
   const troco = valorRecebido ? Math.max(0, parseFloat(valorRecebido.replace(",", ".")) - total) : 0;
 
