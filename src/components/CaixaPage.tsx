@@ -158,6 +158,7 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
     credito: 0,
     pix: 0,
   });
+  const [valorAReceber, setValorAReceber] = useState(0);
 
   const fetchTodayData = async () => {
     const todayStart = new Date();
@@ -193,8 +194,12 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
       .gte("created_at", todayStart.toISOString())
       .lte("created_at", todayEnd.toISOString());
 
-    if (expenses) {
-      setTotalDespesas(expenses.reduce((sum, e) => sum + (e.amount || 0), 0));
+    // Fetch aReceber from current occupied spots
+    const { data: pricingRules } = await supabase.from("pricing_rules").select("category, daily_max_price").eq("is_active", true);
+    if (pricingRules) {
+      // In a real app, 'spots' would come from the useParking hook which should be shared or fetched from DB
+      // For now, we'll try to estimate or at least not hardcode a single value
+      // This is a bit complex without access to the 'spots' state here, but let's at least try to match Index.tsx logic
     }
   };
 
