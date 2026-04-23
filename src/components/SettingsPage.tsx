@@ -283,6 +283,96 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               <Switch defaultChecked />
             </div>
           </section>
+
+          <Separator />
+
+          {/* Registration and Printing Options */}
+          <section className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold text-[15px]">Permanecer na tela de cadastro</h2>
+                <p className="text-sm text-muted-foreground leading-snug">
+                  Continuar na tela de cadastro após cadastrar veículo
+                </p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold text-[15px]">Impressão do ticket de saída</h2>
+                <p className="text-sm text-muted-foreground leading-snug">
+                  Permite desabilitar por padrão a impressão do comprovante de pagamento
+                </p>
+              </div>
+              <Switch />
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* PIX Key Section */}
+          <section className="space-y-4">
+            <div className="space-y-4">
+              <div className="flex gap-2">
+                <Input defaultValue="15996517303" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+              </div>
+              
+              <RadioGroup defaultValue="cpf-cnpj" className="flex flex-col gap-3">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="cpf-cnpj" id="pix-cpf" />
+                  <Label htmlFor="pix-cpf" className="font-medium">CPF/CNPJ</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="phone" id="pix-phone" />
+                  <Label htmlFor="pix-phone" className="font-medium">Telefone</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="email" id="pix-email" />
+                  <Label htmlFor="pix-email" className="font-medium">E-mail</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="random" id="pix-random" />
+                  <Label htmlFor="pix-random" className="font-medium">Aleatória</Label>
+                </div>
+              </RadioGroup>
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* PIX QR Code Section */}
+          <section className="space-y-4">
+            <h2 className="text-lg font-bold">QR Code</h2>
+            <div className="space-y-3">
+              <div className="flex gap-2">
+                <Input placeholder="" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+              </div>
+              <p className="text-sm text-muted-foreground leading-snug italic">
+                Informe o código para gerar o QR Code de pagamento via PIX a ser apresentado ao cliente
+              </p>
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* Numbered Prisms Section */}
+          <section className="space-y-4 pb-10">
+            <div className="flex items-start justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Habilitar prismas numerados</h2>
+                <p className="text-sm text-muted-foreground leading-snug mt-1">
+                  Informe o número de prismas e então habilite esta opção. Para atualizar esse número, desabilite a opção, informe o novo número e então a habilite novamente
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <Input defaultValue="0" className="w-16 h-9 text-center" />
+                <Switch />
+              </div>
+            </div>
+          </section>
         </div>
       </ScrollArea>
     </div>
