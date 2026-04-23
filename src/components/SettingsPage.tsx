@@ -1,0 +1,142 @@
+import { ArrowLeft, Check, Camera, QrCode, Clock, MessageSquare, Building2, Upload } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+
+interface SettingsPageProps {
+  onBack: () => void;
+}
+
+export default function SettingsPage({ onBack }: SettingsPageProps) {
+  return (
+    <div className="h-screen bg-background flex flex-col overflow-hidden">
+      <header className="bg-destructive text-destructive-foreground sticky top-0 z-10 shrink-0">
+        <div className="container mx-auto px-4 py-3 flex items-center gap-3">
+          <button onClick={onBack} className="text-destructive-foreground/80 hover:text-destructive-foreground">
+            <ArrowLeft className="h-6 w-6" />
+          </button>
+          <h1 className="text-xl font-bold tracking-tight">Configurações</h1>
+        </div>
+      </header>
+
+      <ScrollArea className="flex-1">
+        <div className="container mx-auto px-4 py-6 flex flex-col gap-8 pb-10">
+          {/* Logo Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-bold">Definir logotipo</h2>
+                <p className="text-sm text-muted-foreground">Configurar imagem</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 bg-muted rounded-md flex items-center justify-center overflow-hidden border">
+                  <span className="text-[10px] font-bold text-center leading-tight">Fort Park</span>
+                </div>
+                <Button variant="outline" size="sm" className="font-bold">DEFINIR</Button>
+              </div>
+            </div>
+            <Separator />
+          </section>
+
+          {/* Cashier Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Abertura/Fechamento de caixa</h2>
+                <p className="text-sm text-muted-foreground leading-snug">
+                  Habilita a abertura/fechamento do caixa no início/final do expediente
+                </p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+            <div className="flex items-center gap-2 mt-2">
+              <Checkbox id="admin-only-cashier" />
+              <Label htmlFor="admin-only-cashier" className="text-sm font-medium cursor-pointer">
+                Apenas administradores podem abrir/fechar o caixa
+              </Label>
+            </div>
+            <Separator />
+          </section>
+
+          {/* Car Photo Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Foto do carro na entrada</h2>
+                <p className="text-sm text-muted-foreground">Habilita opção para tirar foto do carro na entrada</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+            <Separator />
+          </section>
+
+          {/* Fixed QR Code Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Cartão QR Code fixo</h2>
+                <p className="text-sm text-muted-foreground leading-snug">
+                  Habilita o uso de cartão QR Code, não sendo necessário o uso de impressora
+                </p>
+              </div>
+              <Switch />
+            </div>
+            <Separator />
+          </section>
+
+          {/* Pay Later Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Receber pagamento depois</h2>
+                <p className="text-sm text-muted-foreground">Habilita opção que permite o pagamento outro dia</p>
+              </div>
+              <Switch />
+            </div>
+            <Separator />
+          </section>
+
+          {/* Parking Name Section */}
+          <section className="space-y-4">
+            <div className="space-y-2">
+              <div className="flex gap-2">
+                <Input defaultValue="Fort Park" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+              </div>
+              <p className="text-xs text-muted-foreground italic font-medium">
+                * Atualizar nome do estacionamento. Cuidado com nomes muito longos
+              </p>
+            </div>
+            <Separator />
+          </section>
+
+          {/* WhatsApp Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Enviar tickets por WhatsApp</h2>
+                <p className="text-sm text-muted-foreground">Permite enviar ticket de entrada e comprovante de pagamento por WhatsApp</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+            <RadioGroup defaultValue="business" className="mt-4 flex flex-col gap-3">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="personal" id="wa-personal" />
+                <Label htmlFor="wa-personal" className="font-medium">WhatsApp</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="business" id="wa-business" />
+                <Label htmlFor="wa-business" className="font-medium">WhatsApp Business</Label>
+              </div>
+            </RadioGroup>
+          </section>
+        </div>
+      </ScrollArea>
+    </div>
+  );
+}

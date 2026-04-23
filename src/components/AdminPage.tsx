@@ -10,6 +10,7 @@ import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
 import EmployeesPage from "@/components/EmployeesPage";
 import PartnershipsPage from "@/components/PartnershipsPage";
 import PromotionsPage from "@/components/PromotionsPage";
+import SettingsPage from "@/components/SettingsPage";
 
 const adminMenuItems = [
   { label: "RELATÓRIOS", icon: BarChart3, key: "relatorios" },
@@ -35,7 +36,7 @@ interface AdminPageProps {
   onBack: () => void;
 }
 
-type AdminView = "menu" | "relatorios" | "historico" | "historico-placa" | "precos" | "mensalistas" | "funcionarios" | "convenios" | "promocao";
+type AdminView = "menu" | "relatorios" | "historico" | "historico-placa" | "precos" | "mensalistas" | "funcionarios" | "convenios" | "promocao" | "config";
 
 const viewMap: Record<string, AdminView> = {
   relatorios: "relatorios",
@@ -46,6 +47,7 @@ const viewMap: Record<string, AdminView> = {
   funcionarios: "funcionarios",
   convenios: "convenios",
   promocao: "promocao",
+  config: "config",
 };
 
 export default function AdminPage({ onBack }: AdminPageProps) {
@@ -60,6 +62,7 @@ export default function AdminPage({ onBack }: AdminPageProps) {
   if (adminView === "funcionarios") return <EmployeesPage onBack={goMenu} />;
   if (adminView === "convenios") return <PartnershipsPage onBack={goMenu} />;
   if (adminView === "promocao") return <PromotionsPage onBack={goMenu} />;
+  if (adminView === "config") return <SettingsPage onBack={goMenu} />;
 
   return (
     <div className="h-screen bg-background flex flex-col overflow-hidden">
