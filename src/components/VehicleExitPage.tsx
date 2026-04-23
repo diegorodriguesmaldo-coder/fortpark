@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import type { ParkingSpot } from "@/types/parking";
 import { supabase } from "@/integrations/supabase/client";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "sonner";
+
 
 interface Props {
   spot: ParkingSpot;
