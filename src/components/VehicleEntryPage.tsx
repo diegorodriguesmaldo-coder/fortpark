@@ -8,7 +8,9 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { searchVehicleModels } from "@/data/vehicle-models";
 import { useCustomerLookup } from "@/hooks/use-customer-lookup";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "sonner";
+
 
 const COLORS = [
   { name: "Vermelho", value: "#e53935" },
