@@ -137,10 +137,14 @@ const Index = () => {
         spots={spots}
         onBack={() => { setView("home"); setEntryMode(null); }}
         onExit={(id) => {
-          registerExit(id);
-          setView("home");
+          const spot = spots.find(s => s.id === id);
+          if (spot) {
+            setExitSpot(spot);
+            setView("saida");
+          }
           setEntryMode(null);
         }}
+
         onExitPage={(spot) => {
           setExitSpot(spot);
           setView("saida");
