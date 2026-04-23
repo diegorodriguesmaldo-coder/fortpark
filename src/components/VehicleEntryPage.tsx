@@ -85,6 +85,7 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
 
   // Auto-lookup customer and search suggestions when plate changes
   useEffect(() => {
+    if (isSelectingSuggestion) return;
     if (lookupTimeoutRef.current) clearTimeout(lookupTimeoutRef.current);
     if (plateSearchTimeoutRef.current) clearTimeout(plateSearchTimeoutRef.current);
 
