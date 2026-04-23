@@ -65,7 +65,10 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
 
   const selectedColor = COLORS.find((c) => c.name === color) || COLORS[0];
 
+  const [isSelectingSuggestion, setIsSelectingSuggestion] = useState(false);
+
   const fillCustomerData = (customer: any) => {
+    setIsSelectingSuggestion(true);
     setIsReturningCustomer(true);
     if (customer.model) setModel(customer.model);
     if (customer.color) setColor(customer.color);
@@ -73,8 +76,12 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
     if (customer.phone) setPhone(customer.phone);
     if (customer.category) setCategory(customer.category);
     setPlate(customer.plate);
+    setPlateSuggestions([]);
     setShowPlateSuggestions(false);
+    // Reset the flag after a short delay
+    setTimeout(() => setIsSelectingSuggestion(false), 500);
   };
+
 
   // Auto-lookup customer and search suggestions when plate changes
   useEffect(() => {
