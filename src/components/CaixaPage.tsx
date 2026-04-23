@@ -5,7 +5,9 @@ import { Switch } from "@/components/ui/switch";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "@/hooks/use-toast";
+
 
 interface Props {
   onBack: () => void;
