@@ -190,8 +190,30 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                 placeholder="Placa"
                 value={plate}
                 onChange={(e) => setPlate(e.target.value.toUpperCase())}
+                onBlur={() => {
+                  // Delay to allow click on suggestion
+                  setTimeout(() => setShowPlateSuggestions(false), 200);
+                }}
                 className="text-xl uppercase border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
               />
+              {showPlateSuggestions && (
+                <div className="absolute left-0 top-full mt-1 z-20 bg-card border border-border rounded-md shadow-lg max-h-[200px] overflow-y-auto w-full">
+                  {plateSuggestions.map((customer) => (
+                    <button
+                      key={customer.plate}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => fillCustomerData(customer)}
+                      className="flex flex-col w-full px-3 py-2 hover:bg-muted text-sm text-left"
+                    >
+                      <span className="text-foreground font-bold">{customer.plate}</span>
+                      <div className="flex justify-between text-muted-foreground text-xs">
+                        <span>{customer.model} {customer.color}</span>
+                        <span>{customer.name}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
               {lookupLoading && (
                 <Loader2 className="absolute right-0 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
               )}
@@ -200,6 +222,7 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                   ✓ Cliente
                 </span>
               )}
+
             </div>
           </div>
 
