@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useCustomerLookup } from "@/hooks/use-customer-lookup";
 import {
   Dialog,
   DialogContent,
