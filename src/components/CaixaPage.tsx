@@ -222,7 +222,7 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
     debito: paymentTotals.debito,
     credito: paymentTotals.credito,
     pix: paymentTotals.pix,
-    aReceber: occupiedSpots * 12,
+    aReceber: 0, // Should be calculated dynamically if needed, or left as 0 if not tracking real-time aReceber accurately here
     despesas: totalDespesas,
   };
 
