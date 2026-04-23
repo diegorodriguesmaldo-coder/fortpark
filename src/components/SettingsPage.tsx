@@ -348,7 +348,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
             <div className="space-y-3">
               <div className="flex gap-2">
                 <Input defaultValue="QR Code" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
               <p className="text-sm text-muted-foreground leading-snug italic">
                 Informe o código para gerar o QR Code de pagamento via PIX a ser apresentado ao cliente
@@ -582,7 +582,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               <Label className="text-lg font-bold">Endereço:</Label>
               <div className="flex gap-2">
                 <Input defaultValue="Av. Nogueira Padilha, 2524" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
             </div>
 
@@ -590,7 +590,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               <Label className="text-lg font-bold">Telefone:</Label>
               <div className="flex gap-2">
                 <Input defaultValue="(15) 99651-7303" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
               <RadioGroup defaultValue="whatsapp" className="flex flex-row gap-6 mt-2">
                 <div className="flex items-center space-x-2">
@@ -608,7 +608,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               <Label className="text-lg font-bold">CNPJ:</Label>
               <div className="flex gap-2">
                 <Input defaultValue="21078014000106" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
             </div>
 
@@ -621,14 +621,14 @@ Seg à Sex - 06:30 às 00:00
 Sábado - 07:30 às 18:00
 Domingo - Fechado`}
               />
-              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
             </div>
 
             <div className="space-y-3">
               <Label className="text-lg font-bold">Texto boas-vindas:</Label>
               <div className="flex gap-2">
                 <Input defaultValue=">>>> Bem-vindo(a)! <<<<" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
               </div>
             </div>
 
@@ -639,7 +639,7 @@ Domingo - Fechado`}
                 defaultValue={`"...Para o homem é impossível, mas para Deus todas as coisas são possíveis".
 Mateus 19:26`}
               />
-              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
+              <Button className="w-full h-12 font-bold bg-primary hover:bg-primary/90 uppercase">ATUALIZAR</Button>
             </div>
           </section>
         </div>
