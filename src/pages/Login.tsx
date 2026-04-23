@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ParkingSquare, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { useSettings } from "@/hooks/use-settings";
 import { toast } from "sonner";
 
 const REMEMBER_KEY = "parking_remember_email";
@@ -12,6 +13,7 @@ const REMEMBER_KEY = "parking_remember_email";
 export default function Login() {
   const navigate = useNavigate();
   const { signIn, signUp, resetPassword, user } = useAuth();
+  const { settings } = useSettings();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
@@ -83,15 +85,21 @@ export default function Login() {
     <div className="min-h-screen bg-background flex flex-col">
       <header className="bg-destructive text-destructive-foreground">
         <div className="px-4 py-3">
-          <h1 className="text-xl font-bold tracking-tight">Meu Estacionamento Digital</h1>
+          <h1 className="text-xl font-bold tracking-tight">
+            {settings?.parking_name || "Meu Estacionamento Digital"}
+          </h1>
         </div>
       </header>
 
       <div className="flex-1 flex flex-col items-center px-6 pt-10">
-        <div className="w-40 h-40 rounded-2xl bg-card border border-border flex items-center justify-center mb-10 shadow-lg">
-          <div className="w-24 h-24 rounded-full bg-destructive flex items-center justify-center">
-            <ParkingSquare className="h-14 w-14 text-destructive-foreground" />
-          </div>
+        <div className="w-40 h-40 rounded-2xl bg-card border border-border flex items-center justify-center mb-10 shadow-lg overflow-hidden">
+          {settings?.logo_url ? (
+            <img src={settings.logo_url} alt="Logo" className="w-full h-full object-contain p-2" />
+          ) : (
+            <div className="w-24 h-24 rounded-full bg-destructive flex items-center justify-center">
+              <ParkingSquare className="h-14 w-14 text-destructive-foreground" />
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-6">
