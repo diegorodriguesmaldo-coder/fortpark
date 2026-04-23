@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Camera, QrCode, Clock, MessageSquare, Building2, Upload } from "lucide-react";
+import { ArrowLeft, Check, Camera, QrCode, Clock, MessageSquare, Building2, Upload, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -7,12 +7,37 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { useSettings } from "@/hooks/use-settings";
+import { useRef, useState, useEffect } from "react";
 
 interface SettingsPageProps {
   onBack: () => void;
 }
 
 export default function SettingsPage({ onBack }: SettingsPageProps) {
+  const { settings, uploadLogo, updateSettings, isUpdating } = useSettings();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [parkingName, setParkingName] = useState("");
+
+  useEffect(() => {
+    if (settings?.parking_name) {
+      setParkingName(settings.parking_name);
+    }
+  }, [settings]);
+
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      uploadLogo(file);
+    }
+  };
+
+  const handleUpdateName = () => {
+    if (parkingName.trim()) {
+      updateSettings({ parking_name: parkingName.trim() });
+    }
+  };
+
   return (
     <div className="h-screen bg-background flex flex-col overflow-hidden">
       <header className="bg-destructive text-destructive-foreground sticky top-0 z-10 shrink-0">
@@ -34,10 +59,35 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
                 <p className="text-sm text-muted-foreground">Configurar imagem</p>
               </div>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-muted rounded-md flex items-center justify-center overflow-hidden border">
-                  <span className="text-[10px] font-bold text-center leading-tight">Fort Park</span>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  className="hidden"
+                  accept="image/*"
+                  onChange={handleLogoUpload}
+                />
+                <div 
+                  className="h-12 w-12 bg-muted rounded-md flex items-center justify-center overflow-hidden border cursor-pointer hover:bg-muted/80 transition-colors"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  {settings?.logo_url ? (
+                    <img src={settings.logo_url} alt="Logo" className="w-full h-full object-contain" />
+                  ) : (
+                    <span className="text-[10px] font-bold text-center leading-tight">
+                      {isUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : "SEM LOGO"}
+                    </span>
+                  )}
                 </div>
-                <Button variant="outline" size="sm" className="font-bold">DEFINIR</Button>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="font-bold"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUpdating}
+                >
+                  {isUpdating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                  {settings?.logo_url ? "ALTERAR" : "DEFINIR"}
+                </Button>
               </div>
             </div>
             <Separator />
@@ -105,8 +155,18 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
           <section className="space-y-4">
             <div className="space-y-2">
               <div className="flex gap-2">
-                <Input defaultValue="Fort Park" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+                <Input 
+                  value={parkingName} 
+                  onChange={(e) => setParkingName(e.target.value)}
+                  className="h-12 text-lg font-medium" 
+                />
+                <Button 
+                  className="h-12 px-6 font-bold bg-primary hover:bg-primary/90"
+                  onClick={handleUpdateName}
+                  disabled={isUpdating}
+                >
+                  {isUpdating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : "ATUALIZAR"}
+                </Button>
               </div>
               <p className="text-xs text-muted-foreground italic font-medium">
                 * Atualizar nome do estacionamento. Cuidado com nomes muito longos
@@ -114,6 +174,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
             </div>
             <Separator />
           </section>
+
 
           {/* WhatsApp Section */}
           <section className="space-y-4">
