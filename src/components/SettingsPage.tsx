@@ -445,6 +445,86 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               </div>
             </div>
           </section>
+
+          <Separator />
+
+          {/* Admin Delete Vehicle Section */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Administrador excluir veículo</h2>
+                <p className="text-sm text-muted-foreground">Permite ao administrador excluir veículos do caixa/histórico</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+            <RadioGroup defaultValue="any-admin" className="flex flex-col gap-3 pl-1">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="only-owners" id="del-owners" />
+                <Label htmlFor="del-owners" className="font-medium">Apenas proprietário(s)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="any-admin" id="del-any-admin" />
+                <Label htmlFor="del-any-admin" className="font-medium">Qualquer administrador</Label>
+              </div>
+            </RadioGroup>
+          </section>
+
+          <Separator />
+
+          {/* Printing Section */}
+          <section className="space-y-6 pb-10">
+            <h2 className="text-2xl font-bold text-foreground">Impressão</h2>
+            
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir foto do veículo no ticket</h3>
+                  <p className="text-sm text-muted-foreground">Permite imprimir a foto do veículo no ticket de entrada</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir 2ª via do recibo de saída</h3>
+                  <p className="text-sm text-muted-foreground">Pergunta se é necessário imprimir 2ª via do recibo de saída</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Endereço no recibo</h3>
+                  <p className="text-sm text-muted-foreground">Permite imprimir o endereço nos recibos de entrada e saída</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir n.º de controle no ticket</h3>
+                  <p className="text-sm text-muted-foreground">Habilita a impressão do número de controle no ticket de entrada</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir n.º de controle no comprovante</h3>
+                  <p className="text-sm text-muted-foreground">Habilita a impressão do número de controle no comprovante de pagamento</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Imprimir nome cliente no comprovante</h3>
+                  <p className="text-sm text-muted-foreground">Habilita a impressão do nome do cliente no comprovante de pagamento</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+            </div>
+          </section>
         </div>
       </ScrollArea>
     </div>
