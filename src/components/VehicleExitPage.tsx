@@ -13,8 +13,9 @@ interface Props {
   spot: ParkingSpot;
   controlNumber: number;
   onBack: () => void;
-  onConfirmExit: (spotId: number) => void;
+  onConfirmExit: (spotId: number, amount: number, paymentMethod: string) => void;
 }
+
 
 type PaymentMethod = "especie" | "debito" | "credito" | "pix";
 
@@ -127,8 +128,9 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
     if (vehicle.phone?.trim() && !printReceipt) {
       sendWhatsAppReceipt(vehicle.phone);
     }
-    onConfirmExit(spot.id);
+    onConfirmExit(spot.id, total, paymentMethod);
   };
+
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
