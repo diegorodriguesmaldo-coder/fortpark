@@ -80,5 +80,5 @@ export function useCustomerLookup() {
     if (error) console.error("Error saving customer:", error);
   }, []);
 
-  return { lookupByPlate, saveCustomer, loading };
+  return { lookupByPlate, searchCustomersByPlate, saveCustomer, loading };
 }
