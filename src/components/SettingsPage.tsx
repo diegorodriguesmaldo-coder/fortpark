@@ -377,7 +377,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
 
           {/* Values, Billing and Customer Data Section */}
           <section className="space-y-6 pb-10">
-            <h2 className="text-lg font-bold">Valores, cobrança e dados do cliente</h2>
+            <h2 className="text-lg font-bold">Valores, histórico e dados do cliente</h2>
             
             <div className="space-y-6">
               <div className="flex items-center justify-between">
