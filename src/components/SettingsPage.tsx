@@ -134,6 +134,62 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
                 <Label htmlFor="wa-business" className="font-medium">WhatsApp Business</Label>
               </div>
             </RadioGroup>
+            <Separator />
+          </section>
+
+          {/* Employee Permissions Section */}
+          <section className="space-y-6">
+            <h2 className="text-lg font-bold">Permissões de funcionários + histórico</h2>
+            
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário alterar forma de pagamento</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum alterar a forma de pagamento após a saída ter sido registrada</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário comum ver caixa</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum visualizar o caixa</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário comum acessar relatórios</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum acessar os relatórios</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário não visualizar número de saídas</h3>
+                  <p className="text-sm text-muted-foreground">Permite omitir do funcionário comum o número de veículos que já saíram até o momento</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário comum acessar histórico</h3>
+                  <p className="text-sm text-muted-foreground text-[13px]">Permite ao funcionário comum acessar o histórico. Para isso é preciso que o funcionário tenha acesso ao caixa</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium text-destructive">Evitar acesso ao histórico diário</h3>
+                  <p className="text-sm text-muted-foreground">Bloqueia o acesso do funcionário comum ao histórico diário, disponível ao clicar sobre o número de veículos que já saíram na tela principal</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+            </div>
           </section>
         </div>
       </ScrollArea>
