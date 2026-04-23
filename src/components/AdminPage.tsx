@@ -62,6 +62,7 @@ export default function AdminPage({ onBack }: AdminPageProps) {
   if (adminView === "funcionarios") return <EmployeesPage onBack={goMenu} />;
   if (adminView === "convenios") return <PartnershipsPage onBack={goMenu} />;
   if (adminView === "promocao") return <PromotionsPage onBack={goMenu} />;
+  if (adminView === "config") return <SettingsPage onBack={goMenu} />;
 
   return (
     <div className="h-screen bg-background flex flex-col overflow-hidden">
