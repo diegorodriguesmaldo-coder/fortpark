@@ -7,6 +7,7 @@ import { useParking } from "@/hooks/use-parking";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { useUserRole } from "@/hooks/use-user-role";
+import { useSettings } from "@/hooks/use-settings";
 import DashboardPanel from "@/components/DashboardPanel";
 import MainMenu from "@/components/MainMenu";
 import PatioPage from "@/components/PatioPage";
@@ -27,6 +28,7 @@ const Index = () => {
   const { signOut } = useAuth();
   const { canAccessAdmin } = useUserRole();
   const { theme, toggleTheme } = useTheme();
+  const { settings } = useSettings();
   const [selectedSpot, setSelectedSpot] = useState<ParkingSpot | null>(null);
   const [exitSpot, setExitSpot] = useState<ParkingSpot | null>(null);
   const [view, setView] = useState<View>("home");
@@ -166,7 +168,12 @@ const Index = () => {
               <Printer className="h-5 w-5" />
             </Button>
           </div>
-          <h1 className="text-xl font-bold tracking-tight absolute left-1/2 -translate-x-1/2">ParkControl</h1>
+          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
+            {settings?.logo_url && (
+              <img src={settings.logo_url} alt="Logo" className="h-8 w-8 object-contain bg-white rounded-sm p-0.5" />
+            )}
+            <h1 className="text-xl font-bold tracking-tight">{settings?.parking_name || "ParkControl"}</h1>
+          </div>
           <div className="flex items-center gap-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -192,7 +199,8 @@ const Index = () => {
       {/* Content */}
       <main className="container mx-auto px-4 py-4 space-y-6">
         <DashboardPanel
-          parkingName="ParkControl"
+          parkingName={settings?.parking_name || "ParkControl"}
+          logoUrl={settings?.logo_url}
           occupied={stats.occupied}
           exits={history.length}
           cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle.category) && !["grande", "caminhonete"].includes(s.vehicle.category)).length}
@@ -214,6 +222,7 @@ const Index = () => {
 
 
       </main>
+
 
       <VehicleEntryDialog
         spot={selectedSpot}
