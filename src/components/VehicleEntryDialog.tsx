@@ -14,7 +14,7 @@ import type { ParkingSpot } from "@/types/parking";
 interface Props {
   spot: ParkingSpot | null;
   onClose: () => void;
-  onEntry: (spotId: number, plate: string, model: string) => void;
+  onEntry: (spotId: number, plate: string, model: string, category: string) => void;
   onExit: (spotId: number) => void;
 }
 
@@ -22,14 +22,14 @@ export default function VehicleEntryDialog({ spot, onClose, onEntry, onExit }: P
   const [plate, setPlate] = useState("");
   const [model, setModel] = useState("");
 
-  if (!spot) return null;
+  const [category, setCategory] = useState("pequeno");
 
   const isOccupied = spot.status === "occupied";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!plate.trim()) return;
-    onEntry(spot.id, plate, model);
+    onEntry(spot.id, plate, model, category);
     setPlate("");
     setModel("");
     onClose();
@@ -86,9 +86,25 @@ export default function VehicleEntryDialog({ spot, onClose, onEntry, onExit }: P
                 onChange={(e) => setModel(e.target.value)}
               />
             </div>
-            <Button type="submit" className="w-full">
-              Registrar Entrada
-            </Button>
+            <div className="space-y-2">
+              <Label>Categoria</Label>
+              <div className="flex gap-4">
+                <button
+                  type="button"
+                  onClick={() => setCategory("pequeno")}
+                  className={`flex-1 py-2 px-3 rounded-md border ${category === "pequeno" ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border"}`}
+                >
+                  Pequeno
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCategory("moto")}
+                  className={`flex-1 py-2 px-3 rounded-md border ${category === "moto" ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border"}`}
+                >
+                  Moto
+                </button>
+              </div>
+            </div>
           </form>
         )}
       </DialogContent>
