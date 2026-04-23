@@ -347,8 +347,8 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
             <h2 className="text-lg font-bold">QR Code</h2>
             <div className="space-y-3">
               <div className="flex gap-2">
-                <Input placeholder="" className="h-12 text-lg font-medium" />
-                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
+                <Input defaultValue="QR Code" className="h-12 text-lg font-medium" />
+                <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90 uppercase">Atualizar</Button>
               </div>
               <p className="text-sm text-muted-foreground leading-snug italic">
                 Informe o código para gerar o QR Code de pagamento via PIX a ser apresentado ao cliente
