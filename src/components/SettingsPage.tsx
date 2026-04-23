@@ -376,11 +376,20 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
           <section className="space-y-4">
             <div className="space-y-4">
               <div className="flex gap-2">
-                <Input defaultValue="15996517303" className="h-12 text-lg font-medium" />
+                <Input 
+                  value={settings?.pix_key || ""} 
+                  onChange={(e) => updateSettings({ pix_key: e.target.value })}
+                  className="h-12 text-lg font-medium" 
+                  placeholder="Chave PIX"
+                />
                 <Button className="h-12 px-6 font-bold bg-primary hover:bg-primary/90">ATUALIZAR</Button>
               </div>
               
-              <RadioGroup defaultValue="cpf-cnpj" className="flex flex-col gap-3">
+              <RadioGroup 
+                value={settings?.pix_key_type || "cpf-cnpj"} 
+                onValueChange={(v) => updateSettings({ pix_key_type: v })}
+                className="flex flex-col gap-3"
+              >
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="cpf-cnpj" id="pix-cpf" />
                   <Label htmlFor="pix-cpf" className="font-medium">CPF/CNPJ</Label>
@@ -416,6 +425,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               </p>
             </div>
           </section>
+
 
           <Separator />
 
