@@ -359,7 +359,7 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
           <Separator />
 
           {/* Numbered Prisms Section */}
-          <section className="space-y-4 pb-10">
+          <section className="space-y-4">
             <div className="flex items-start justify-between">
               <div className="flex-1 pr-4">
                 <h2 className="text-lg font-bold">Habilitar prismas numerados</h2>
@@ -370,6 +370,78 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               <div className="flex items-center gap-3">
                 <Input defaultValue="0" className="w-16 h-9 text-center" />
                 <Switch />
+              </div>
+            </div>
+            <Separator />
+          </section>
+
+          {/* Values, Billing and Customer Data Section */}
+          <section className="space-y-6 pb-10">
+            <h2 className="text-lg font-bold">Valores, cobrança e dados do cliente</h2>
+            
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Valor menor do que o cobrado</h3>
+                  <p className="text-sm text-muted-foreground">Permite receber valor menor do que o cobrado</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário receber valor menor</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum receber valor menor do que o cobrado</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Histórico de acessos do ano</h3>
+                  <p className="text-sm text-muted-foreground">Permite consultar o histórico de acessos dos veículos por placa</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Não informar valor recebido</h3>
+                  <p className="text-sm text-muted-foreground">Desativa a necessidade de informar o valor recebido</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Alterar forma de cobrança na saída</h3>
+                  <p className="text-sm text-muted-foreground">Possibilita alterar a forma de cobrança na saída</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Informar modelo e cor do veículo</h3>
+                  <p className="text-sm text-muted-foreground">Permite informar o modelo e a cor do veículo na entrada</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Exibir nome e telefone do cliente</h3>
+                  <p className="text-sm text-muted-foreground">Exibir dados do cliente na tela de saída</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Exibir funcionário de entrada</h3>
+                  <p className="text-sm text-muted-foreground">Exibir nome do funcionário de entrada na tela de saída</p>
+                </div>
+                <Switch defaultChecked />
               </div>
             </div>
           </section>
