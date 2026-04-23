@@ -1,5 +1,7 @@
 import { useState, useCallback } from "react";
 import type { ParkingSpot, VehicleEntry, ParkingRecord } from "@/types/parking";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const TOTAL_SPOTS = 20;
 
@@ -28,10 +30,13 @@ export function useParking() {
     );
   }, []);
 
-  const registerExit = useCallback((spotId: number) => {
+  const registerExit = useCallback(async (spotId: number, amount?: number, paymentMethod?: string) => {
+    let spotToExit: ParkingSpot | undefined;
+
     setSpots((prev) => {
       const spot = prev.find((s) => s.id === spotId);
       if (spot?.vehicle) {
+        spotToExit = spot;
         setHistory((h) => [
           { ...spot.vehicle!, exitTime: new Date() },
           ...h,
@@ -41,6 +46,25 @@ export function useParking() {
         s.id === spotId ? { ...s, status: "available" as const, vehicle: undefined } : s
       );
     });
+
+    if (spotToExit && spotToExit.vehicle) {
+      const v = spotToExit.vehicle;
+      const { error } = await supabase.from("parking_records").insert({
+        plate: v.plate,
+        model: v.model,
+        category: v.category,
+        spot_label: spotToExit.label,
+        entry_time: v.entryTime.toISOString(),
+        exit_time: new Date().toISOString(),
+        amount: amount || 0,
+        payment_method: paymentMethod || "especie",
+      });
+
+      if (error) {
+        console.error("Error saving record:", error);
+        toast.error("Erro ao salvar registro no banco de dados");
+      }
+    }
   }, []);
 
   const stats = {

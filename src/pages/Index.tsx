@@ -101,9 +101,10 @@ const Index = () => {
         spot={exitSpot}
         controlNumber={controlNumber}
         onBack={() => { setView("patio"); setExitSpot(null); }}
-        onConfirmExit={(id) => {
-          registerExit(id);
+        onConfirmExit={(id, amount, paymentMethod) => {
+          registerExit(id, amount, paymentMethod);
           setExitSpot(null);
+
           setView("home");
           setEntryMode(null);
         }}
@@ -222,6 +223,7 @@ const Index = () => {
         onExit={(id) => {
           registerExit(id);
           setSelectedSpot(null);
+
           setView("home");
           setEntryMode(null);
         }}
