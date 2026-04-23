@@ -189,6 +189,22 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
                 </div>
                 <Switch defaultChecked />
               </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário comum cancelar entrada</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum cancelar a entrada de veículos no pátio</p>
+                </div>
+                <Switch />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h3 className="font-medium">Funcionário comum cadastrar mensalista</h3>
+                  <p className="text-sm text-muted-foreground">Permite ao funcionário comum cadastrar mensalistas</p>
+                </div>
+                <Switch />
+              </div>
             </div>
           </section>
 
