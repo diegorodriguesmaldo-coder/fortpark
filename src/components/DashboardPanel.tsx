@@ -57,9 +57,14 @@ export default function DashboardPanel({
       <div className="flex flex-row gap-3">
         {/* Financial box or logo */}
         {!canViewFinancials || !visible ?
-        <div className="rounded-lg bg-card border border-border p-2.5 w-44 shrink-0 flex items-center justify-center">
-            <span className="text-lg font-bold text-primary">{parkingName}</span>
+        <div className="rounded-lg bg-card border border-border p-2.5 w-44 shrink-0 flex items-center justify-center overflow-hidden">
+            {logoUrl ? (
+              <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
+            ) : (
+              <span className="text-lg font-bold text-primary">{parkingName}</span>
+            )}
           </div> :
+
 
         <div className="rounded-lg bg-card border border-border p-2.5 text-[11px] space-y-1 w-44 shrink-0">
           <div className="flex justify-between">
