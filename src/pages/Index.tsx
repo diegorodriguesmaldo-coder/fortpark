@@ -221,12 +221,15 @@ const Index = () => {
           setEntryMode(null);
         }}
         onExit={(id) => {
-          registerExit(id);
+          const spot = spots.find(s => s.id === id);
+          if (spot) {
+            setExitSpot(spot);
+            setView("saida");
+          }
           setSelectedSpot(null);
-
-          setView("home");
           setEntryMode(null);
         }}
+
       />
     </div>
   );
