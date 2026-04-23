@@ -167,8 +167,17 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
       sendWhatsAppReceipt(phone);
     }
 
-    onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+    if (printTicket) {
+      // Delay to ensure the component is rendered with the logo from settings
+      setTimeout(() => {
+        triggerPrint();
+        onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+      }, 500);
+    } else {
+      onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+    }
   };
+
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
