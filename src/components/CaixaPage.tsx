@@ -211,12 +211,24 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
       toast({ title: "Erro ao cadastrar despesa", variant: "destructive" });
     } else {
       toast({ title: "Despesa cadastrada!" });
-      setExpenseDesc("");
-      setExpenseAmount("30.00");
-      setShowExpenseForm(false);
-      fetchTodayData();
+      
+      if (expensePrint) {
+        setTimeout(() => {
+          triggerPrint();
+          setExpenseDesc("");
+          setExpenseAmount("30.00");
+          setShowExpenseForm(false);
+          fetchTodayData();
+        }, 500);
+      } else {
+        setExpenseDesc("");
+        setExpenseAmount("30.00");
+        setShowExpenseForm(false);
+        fetchTodayData();
+      }
     }
   };
+
 
   const paymentSummary = {
     caixaInicial: 0,
