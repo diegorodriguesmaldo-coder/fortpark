@@ -377,6 +377,36 @@ export type Database = {
         }
         Relationships: []
       }
+      settings: {
+        Row: {
+          created_at: string | null
+          id: string
+          logo_url: string | null
+          parking_name: string | null
+          pix_key: string | null
+          pix_key_type: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          parking_name?: string | null
+          pix_key?: string | null
+          pix_key_type?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          parking_name?: string | null
+          pix_key?: string | null
+          pix_key_type?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

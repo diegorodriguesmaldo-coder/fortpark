@@ -8,7 +8,9 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { searchVehicleModels } from "@/data/vehicle-models";
 import { useCustomerLookup } from "@/hooks/use-customer-lookup";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "sonner";
+
 
 const COLORS = [
   { name: "Vermelho", value: "#e53935" },
@@ -165,8 +167,17 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
       sendWhatsAppReceipt(phone);
     }
 
-    onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+    if (printTicket) {
+      // Delay to ensure the component is rendered with the logo from settings
+      setTimeout(() => {
+        triggerPrint();
+        onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+      }, 500);
+    } else {
+      onSubmit({ plate, category, model, color, name, phone, observations, printTicket });
+    }
   };
+
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -410,6 +421,18 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
           </div>
         </div>
       </div>
+      <PrintableTicket
+        data={{
+          controlNumber,
+          plate,
+          model,
+          color,
+          entryTime: new Date(),
+          type: "entry",
+          observations
+        }}
+      />
     </div>
   );
 }
+

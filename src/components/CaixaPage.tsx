@@ -5,7 +5,9 @@ import { Switch } from "@/components/ui/switch";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "@/hooks/use-toast";
+
 
 interface Props {
   onBack: () => void;
@@ -209,12 +211,24 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
       toast({ title: "Erro ao cadastrar despesa", variant: "destructive" });
     } else {
       toast({ title: "Despesa cadastrada!" });
-      setExpenseDesc("");
-      setExpenseAmount("30.00");
-      setShowExpenseForm(false);
-      fetchTodayData();
+      
+      if (expensePrint) {
+        setTimeout(() => {
+          triggerPrint();
+          setExpenseDesc("");
+          setExpenseAmount("30.00");
+          setShowExpenseForm(false);
+          fetchTodayData();
+        }, 500);
+      } else {
+        setExpenseDesc("");
+        setExpenseAmount("30.00");
+        setShowExpenseForm(false);
+        fetchTodayData();
+      }
     }
   };
+
 
   const paymentSummary = {
     caixaInicial: 0,
@@ -401,9 +415,21 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
           FECHAR CAIXA
         </Button>
       </main>
+      <PrintableTicket
+        data={{
+          controlNumber: 0,
+          plate: "DESPESA",
+          model: expenseDesc,
+          entryTime: new Date(),
+          total: parseFloat(expenseAmount),
+          type: "exit", // Using exit layout for expenses
+          observations: "Comprovante de Despesa"
+        }}
+      />
     </div>
   );
 }
+
 
 function SummaryRow({ label, value }: { label: string; value: number }) {
   return (

@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import type { ParkingSpot } from "@/types/parking";
 import { supabase } from "@/integrations/supabase/client";
+import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "sonner";
+
 
 interface Props {
   spot: ParkingSpot;
@@ -127,8 +129,17 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
     if (vehicle.phone?.trim() && !printReceipt) {
       sendWhatsAppReceipt(vehicle.phone);
     }
-    onConfirmExit(spot.id, total, paymentMethod);
+    
+    if (printReceipt) {
+      setTimeout(() => {
+        triggerPrint();
+        onConfirmExit(spot.id, total, paymentMethod);
+      }, 500);
+    } else {
+      onConfirmExit(spot.id, total, paymentMethod);
+    }
   };
+
 
 
   return (
@@ -232,6 +243,19 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
           SAÍDA
         </Button>
       </div>
+      <PrintableTicket
+        data={{
+          controlNumber,
+          plate: vehicle.plate,
+          model: vehicle.model,
+          entryTime: vehicle.entryTime,
+          exitTime: new Date(),
+          elapsed,
+          total,
+          paymentMethod: paymentLabels[paymentMethod],
+          type: "exit"
+        }}
+      />
     </div>
   );
 }
