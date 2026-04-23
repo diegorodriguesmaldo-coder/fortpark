@@ -415,9 +415,21 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
           FECHAR CAIXA
         </Button>
       </main>
+      <PrintableTicket
+        data={{
+          controlNumber: 0,
+          plate: "DESPESA",
+          model: expenseDesc,
+          entryTime: new Date(),
+          total: parseFloat(expenseAmount),
+          type: "exit", // Using exit layout for expenses
+          observations: "Comprovante de Despesa"
+        }}
+      />
     </div>
   );
 }
+
 
 function SummaryRow({ label, value }: { label: string; value: number }) {
   return (
