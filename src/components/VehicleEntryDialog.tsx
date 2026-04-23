@@ -92,15 +92,38 @@ export default function VehicleEntryDialog({ spot, onClose, onEntry, onExit }: P
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <Label htmlFor="plate">Placa</Label>
               <Input
                 id="plate"
                 placeholder="ABC-1234"
                 value={plate}
-                onChange={(e) => setPlate(e.target.value)}
+                onChange={(e) => setPlate(e.target.value.toUpperCase())}
+                onBlur={() => {
+                  setTimeout(() => setShowPlateSuggestions(false), 200);
+                }}
                 className="uppercase"
               />
+              {showPlateSuggestions && (
+                <div className="absolute left-0 top-full mt-1 z-50 bg-card border border-border rounded-md shadow-lg max-h-[150px] overflow-y-auto w-full">
+                  {plateSuggestions.map((customer) => (
+                    <button
+                      key={customer.plate}
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setPlate(customer.plate);
+                        if (customer.model) setModel(customer.model);
+                        setShowPlateSuggestions(false);
+                      }}
+                      className="flex flex-col w-full px-3 py-2 hover:bg-muted text-sm text-left border-b border-border last:border-0"
+                    >
+                      <span className="text-foreground font-bold">{customer.plate}</span>
+                      <span className="text-muted-foreground text-xs">{customer.model}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="model">Modelo</Label>
