@@ -22,6 +22,30 @@ interface Props {
 export default function VehicleEntryDialog({ spot, onClose, onEntry, onExit }: Props) {
   const [plate, setPlate] = useState("");
   const [model, setModel] = useState("");
+  const [plateSuggestions, setPlateSuggestions] = useState<any[]>([]);
+  const [showPlateSuggestions, setShowPlateSuggestions] = useState(false);
+  const { searchCustomersByPlate } = useCustomerLookup();
+  const searchTimeoutRef = useRef<NodeJS.Timeout>();
+
+  useEffect(() => {
+    if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+
+    if (plate.length >= 2) {
+      searchTimeoutRef.current = setTimeout(async () => {
+        const results = await searchCustomersByPlate(plate);
+        setPlateSuggestions(results);
+        setShowPlateSuggestions(results.length > 0);
+      }, 300);
+    } else {
+      setPlateSuggestions([]);
+      setShowPlateSuggestions(false);
+    }
+
+    return () => {
+      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+    };
+  }, [plate, searchCustomersByPlate]);
+
 
   if (!spot) return null;
 
