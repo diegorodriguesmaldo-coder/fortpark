@@ -68,11 +68,10 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
       setElapsed(`${pad(hrs)}:${pad(mins)}:${pad(secs)}`);
       
       if (!pricingRule) {
-        // Fallback or still loading
-        const totalHrs = Math.ceil(diff / 3600000) || 1;
-        setTotal(10 + Math.max(0, totalHrs - 1) * 5);
+        setTotal(0);
         return;
       }
+
 
       let calculatedTotal = 0;
       if (pricingRule.charge_type === "rotativo") {
