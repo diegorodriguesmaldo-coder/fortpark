@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 
 interface Props {
   parkingName: string;
+  logoUrl?: string | null;
   occupied: number;
   exits: number;
   cars: number;
@@ -15,6 +16,7 @@ interface Props {
 
 export default function DashboardPanel({
   parkingName,
+  logoUrl,
   occupied,
   exits,
   cars,
@@ -22,6 +24,7 @@ export default function DashboardPanel({
   motos,
   canViewFinancials = true
 }: Props) {
+
   const [visible, setVisible] = useState(true);
 
   const financial = {
