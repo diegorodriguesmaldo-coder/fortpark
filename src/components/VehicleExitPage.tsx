@@ -243,6 +243,19 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
           SAÍDA
         </Button>
       </div>
+      <PrintableTicket
+        data={{
+          controlNumber,
+          plate: vehicle.plate,
+          model: vehicle.model,
+          entryTime: vehicle.entryTime,
+          exitTime: new Date(),
+          elapsed,
+          total,
+          paymentMethod: paymentLabels[paymentMethod],
+          type: "exit"
+        }}
+      />
     </div>
   );
 }
