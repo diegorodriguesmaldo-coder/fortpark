@@ -36,7 +36,7 @@ interface AdminPageProps {
   onBack: () => void;
 }
 
-type AdminView = "menu" | "relatorios" | "historico" | "historico-placa" | "precos" | "mensalistas" | "funcionarios" | "convenios" | "promocao";
+type AdminView = "menu" | "relatorios" | "historico" | "historico-placa" | "precos" | "mensalistas" | "funcionarios" | "convenios" | "promocao" | "config";
 
 const viewMap: Record<string, AdminView> = {
   relatorios: "relatorios",
@@ -47,6 +47,7 @@ const viewMap: Record<string, AdminView> = {
   funcionarios: "funcionarios",
   convenios: "convenios",
   promocao: "promocao",
+  config: "config",
 };
 
 export default function AdminPage({ onBack }: AdminPageProps) {
