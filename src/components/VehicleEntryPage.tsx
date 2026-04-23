@@ -50,14 +50,18 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
   const [printTicket, setPrintTicket] = useState(false);
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
 
-  // Model autocomplete
+  // Suggestions autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<ReturnType<typeof searchVehicleModels>>([]);
   const [showModelSuggestions, setShowModelSuggestions] = useState(false);
+  const [plateSuggestions, setPlateSuggestions] = useState<any[]>([]);
+  const [showPlateSuggestions, setShowPlateSuggestions] = useState(false);
   const modelInputRef = useRef<HTMLInputElement>(null);
 
   // Customer lookup
-  const { lookupByPlate, saveCustomer, loading: lookupLoading } = useCustomerLookup();
+  const { lookupByPlate, searchCustomersByPlate, saveCustomer, loading: lookupLoading } = useCustomerLookup();
   const lookupTimeoutRef = useRef<NodeJS.Timeout>();
+  const plateSearchTimeoutRef = useRef<NodeJS.Timeout>();
+
 
   const selectedColor = COLORS.find((c) => c.name === color) || COLORS[0];
 
