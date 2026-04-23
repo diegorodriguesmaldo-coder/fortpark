@@ -159,7 +159,13 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="bg-destructive text-destructive-foreground sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between relative">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {settings?.logo_url && (
+              <img src={settings.logo_url} alt="Logo" className="h-8 w-8 object-contain bg-white rounded-sm p-0.5" />
+            )}
+            <h1 className="text-xl font-bold tracking-tight">{settings?.parking_name || "ParkControl"}</h1>
+          </div>
           <div className="flex items-center gap-1">
             <Button variant="ghost" size="icon" className="text-destructive-foreground/80 hover:text-destructive-foreground hover:bg-destructive/80" onClick={toggleTheme}>
               {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
@@ -167,14 +173,6 @@ const Index = () => {
             <Button variant="ghost" size="icon" className="text-destructive-foreground/80 hover:text-destructive-foreground hover:bg-destructive/80">
               <Printer className="h-5 w-5" />
             </Button>
-          </div>
-          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-            {settings?.logo_url && (
-              <img src={settings.logo_url} alt="Logo" className="h-8 w-8 object-contain bg-white rounded-sm p-0.5" />
-            )}
-            <h1 className="text-xl font-bold tracking-tight">{settings?.parking_name || "ParkControl"}</h1>
-          </div>
-          <div className="flex items-center gap-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="text-destructive-foreground/80 hover:text-destructive-foreground hover:bg-destructive/80">
