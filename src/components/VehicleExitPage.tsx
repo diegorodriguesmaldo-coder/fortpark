@@ -165,7 +165,7 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
           </div>
           <div>
             <p className="text-2xl font-bold text-foreground">R$ {total.toFixed(2).replace(".", ",")}</p>
-            <p className="text-sm text-muted-foreground">Total ({pricingRule?.category === "pequeno" ? "Pequeno" : pricingRule?.category === "grande" ? "Grande" : pricingRule?.category === "moto" ? "Moto" : pricingRule?.category || "..."} - {pricingRule?.charge_type === "rotativo" ? "Rotativo" : pricingRule?.charge_type === "diaria" ? "Diária" : pricingRule?.charge_type === "meia_diaria" ? "Meia Diária" : "..."})</p>
+            <p className="text-sm text-muted-foreground">Total ({pricingRule?.charge_type === "rotativo" ? "Rotativo" : pricingRule?.charge_type === "diaria" ? "Diária" : pricingRule?.charge_type === "meia_diaria" ? "Meia Diária" : "..."})</p>
           </div>
         </div>
 

@@ -160,14 +160,12 @@ export default function PricingPage({ onBack }: PricingPageProps) {
                   <p className="text-xs font-semibold text-primary">{chargeTypeLabels[rule.charge_type] || rule.charge_type}</p>
                   {rule.description && <p className="text-sm text-muted-foreground">{rule.description}</p>}
                   <div className="mt-1 space-y-0.5 text-sm text-muted-foreground">
-                    {rule.charge_type !== "diaria" ? (
+                    {rule.charge_type !== "diaria" && (
                       <>
                         <p>1ª Hora: <span className="font-bold text-foreground">{formatCurrency(rule.first_hour_price)}</span></p>
                         <p>Hora Adicional: <span className="font-bold text-foreground">{formatCurrency(rule.additional_hour_price)}</span></p>
                         {(rule.daily_max_price ?? 0) > 0 && <p>Diária Máx: <span className="font-bold text-foreground">{formatCurrency(rule.daily_max_price!)}</span></p>}
                       </>
-                    ) : (
-                      <p>Valor Diária: <span className="font-bold text-foreground">{formatCurrency(rule.daily_max_price || 0)}</span></p>
                     )}
                   </div>
                 </div>

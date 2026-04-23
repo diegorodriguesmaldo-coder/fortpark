@@ -230,7 +230,6 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                         setShowModelSuggestions(false);
                         // Auto-set category based on vehicle type
                         if (v.type === "moto") setCategory("moto");
-                        else setCategory("pequeno");
                       }}
                       className="flex items-center gap-2 w-full px-3 py-2 hover:bg-muted text-sm text-left"
                     >

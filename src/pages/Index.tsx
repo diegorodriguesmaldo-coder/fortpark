@@ -218,8 +218,8 @@ const Index = () => {
       <VehicleEntryDialog
         spot={selectedSpot}
         onClose={() => setSelectedSpot(null)}
-        onEntry={(id, plate, model, category) => {
-          registerEntry(id, plate, model, undefined, category);
+        onEntry={(id, plate, model) => {
+          registerEntry(id, plate, model);
           setSelectedSpot(null);
           setView("home");
           setEntryMode(null);
