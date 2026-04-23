@@ -10,6 +10,7 @@ import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
 import EmployeesPage from "@/components/EmployeesPage";
 import PartnershipsPage from "@/components/PartnershipsPage";
 import PromotionsPage from "@/components/PromotionsPage";
+import SettingsPage from "@/components/SettingsPage";
 
 const adminMenuItems = [
   { label: "RELATÓRIOS", icon: BarChart3, key: "relatorios" },
