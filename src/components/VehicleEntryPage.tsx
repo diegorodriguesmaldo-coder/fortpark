@@ -65,20 +65,38 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
 
   const selectedColor = COLORS.find((c) => c.name === color) || COLORS[0];
 
-  // Auto-lookup customer when plate changes
+  const fillCustomerData = (customer: any) => {
+    setIsReturningCustomer(true);
+    if (customer.model) setModel(customer.model);
+    if (customer.color) setColor(customer.color);
+    if (customer.name) setName(customer.name);
+    if (customer.phone) setPhone(customer.phone);
+    if (customer.category) setCategory(customer.category);
+    setPlate(customer.plate);
+    setShowPlateSuggestions(false);
+  };
+
+  // Auto-lookup customer and search suggestions when plate changes
   useEffect(() => {
     if (lookupTimeoutRef.current) clearTimeout(lookupTimeoutRef.current);
+    if (plateSearchTimeoutRef.current) clearTimeout(plateSearchTimeoutRef.current);
+
+    if (plate.length >= 2) {
+      plateSearchTimeoutRef.current = setTimeout(async () => {
+        const results = await searchCustomersByPlate(plate);
+        setPlateSuggestions(results);
+        setShowPlateSuggestions(results.length > 0);
+      }, 300);
+    } else {
+      setPlateSuggestions([]);
+      setShowPlateSuggestions(false);
+    }
 
     if (plate.length >= 7) {
       lookupTimeoutRef.current = setTimeout(async () => {
         const customer = await lookupByPlate(plate);
         if (customer) {
-          setIsReturningCustomer(true);
-          if (customer.model) setModel(customer.model);
-          if (customer.color) setColor(customer.color);
-          if (customer.name) setName(customer.name);
-          if (customer.phone) setPhone(customer.phone);
-          if (customer.category) setCategory(customer.category);
+          fillCustomerData(customer);
           toast.success("Cliente encontrado! Dados preenchidos automaticamente.");
         } else {
           setIsReturningCustomer(false);
@@ -90,8 +108,10 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
 
     return () => {
       if (lookupTimeoutRef.current) clearTimeout(lookupTimeoutRef.current);
+      if (plateSearchTimeoutRef.current) clearTimeout(plateSearchTimeoutRef.current);
     };
-  }, [plate, lookupByPlate]);
+  }, [plate, lookupByPlate, searchCustomersByPlate]);
+
 
   // Model autocomplete
   useEffect(() => {
