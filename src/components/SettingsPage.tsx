@@ -191,6 +191,82 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
               </div>
             </div>
           </section>
+
+          <Separator />
+
+          {/* Numbering, Damage and Observations Section */}
+          <section className="space-y-6 pb-6">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Habilitar numeração sequencial</h2>
+                <p className="text-sm text-muted-foreground">Informe o número inicial no campo ao lado e habilite o recurso em seguida</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Input defaultValue="22896" className="w-24 h-9 text-center" />
+                <Switch defaultChecked />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex-1 pr-4">
+                  <h2 className="text-lg font-bold">Habilitar registro de avarias</h2>
+                  <p className="text-sm text-muted-foreground">Permite habilitar espaço para registro de avarias</p>
+                </div>
+                <Switch />
+              </div>
+              <RadioGroup defaultValue="completo" className="flex flex-col gap-3 pl-1">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="completo" id="avaria-completo" />
+                  <Label htmlFor="avaria-completo" className="font-medium">Completo</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="simplificado" id="avaria-simplificado" />
+                  <Label htmlFor="avaria-simplificado" className="font-medium">Simplificado</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Tirar foto de avarias</h2>
+                <p className="text-sm text-muted-foreground">Habilita espaço para tirar fotos de avarias</p>
+              </div>
+              <Switch />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Habilitar campo Observações</h2>
+                <p className="text-sm text-muted-foreground">Permite habilitar o campo para adicionar observações</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold text-[15px]">Funcionário atualizar observações</h2>
+                <p className="text-sm text-muted-foreground">Permite ao funcionário atualizar as observações após a entrada do veículo</p>
+              </div>
+              <Switch />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Exibir observações no pátio</h2>
+                <p className="text-sm text-muted-foreground">Permite exibir as observações do veículo na tela que apresenta os veículos que estão no pátio</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <h2 className="text-lg font-bold">Reconhecer placa com uma foto</h2>
+                <p className="text-sm text-muted-foreground">Habilita recurso para reconhecimento de placa</p>
+              </div>
+              <Switch defaultChecked />
+            </div>
+          </section>
         </div>
       </ScrollArea>
     </div>
