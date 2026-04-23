@@ -101,9 +101,10 @@ const Index = () => {
         spot={exitSpot}
         controlNumber={controlNumber}
         onBack={() => { setView("patio"); setExitSpot(null); }}
-        onConfirmExit={(id) => {
-          registerExit(id);
+        onConfirmExit={(id, amount, paymentMethod) => {
+          registerExit(id, amount, paymentMethod);
           setExitSpot(null);
+
           setView("home");
           setEntryMode(null);
         }}
@@ -136,10 +137,14 @@ const Index = () => {
         spots={spots}
         onBack={() => { setView("home"); setEntryMode(null); }}
         onExit={(id) => {
-          registerExit(id);
-          setView("home");
+          const spot = spots.find(s => s.id === id);
+          if (spot) {
+            setExitSpot(spot);
+            setView("saida");
+          }
           setEntryMode(null);
         }}
+
         onExitPage={(spot) => {
           setExitSpot(spot);
           setView("saida");
@@ -220,11 +225,15 @@ const Index = () => {
           setEntryMode(null);
         }}
         onExit={(id) => {
-          registerExit(id);
+          const spot = spots.find(s => s.id === id);
+          if (spot) {
+            setExitSpot(spot);
+            setView("saida");
+          }
           setSelectedSpot(null);
-          setView("home");
           setEntryMode(null);
         }}
+
       />
     </div>
   );
