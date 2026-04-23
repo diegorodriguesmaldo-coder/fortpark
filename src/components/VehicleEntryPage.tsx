@@ -421,6 +421,18 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
           </div>
         </div>
       </div>
+      <PrintableTicket
+        data={{
+          controlNumber,
+          plate,
+          model,
+          color,
+          entryTime: new Date(),
+          type: "entry",
+          observations
+        }}
+      />
     </div>
   );
 }
+
