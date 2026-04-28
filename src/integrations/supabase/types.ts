@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      cash_sessions: {
+        Row: {
+          closed_at: string | null
+          closed_by: string | null
+          closed_by_name: string | null
+          created_at: string
+          final_amount: number | null
+          id: string
+          initial_amount: number
+          notes: string | null
+          opened_at: string
+          opened_by: string
+          opened_by_name: string | null
+          total_expenses: number | null
+          total_income: number | null
+        }
+        Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_by_name?: string | null
+          created_at?: string
+          final_amount?: number | null
+          id?: string
+          initial_amount?: number
+          notes?: string | null
+          opened_at?: string
+          opened_by: string
+          opened_by_name?: string | null
+          total_expenses?: number | null
+          total_income?: number | null
+        }
+        Update: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_by_name?: string | null
+          created_at?: string
+          final_amount?: number | null
+          id?: string
+          initial_amount?: number
+          notes?: string | null
+          opened_at?: string
+          opened_by?: string
+          opened_by_name?: string | null
+          total_expenses?: number | null
+          total_income?: number | null
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           category: string | null
@@ -379,31 +427,205 @@ export type Database = {
       }
       settings: {
         Row: {
+          admin_delete_scope: string
+          admin_delete_vehicle: boolean
+          allow_lower_amount: boolean
+          allow_pay_later: boolean
+          ask_model_color: boolean
+          block_daily_history: boolean
+          business_address: string | null
+          business_cnpj: string | null
+          business_phone: string | null
+          business_phone_type: string | null
+          car_photo_on_entry: boolean
+          cash_register_admin_only: boolean
+          cash_register_enabled: boolean
+          change_charge_method_on_exit: boolean
           created_at: string | null
+          damage_photo_enabled: boolean
+          damage_registration_enabled: boolean
+          damage_registration_mode: string
+          disable_exit_print: boolean
+          emp_allow_lower_amount: boolean
+          emp_cancel_entry: boolean
+          emp_change_payment: boolean
+          emp_hide_exit_count: boolean
+          emp_register_monthly: boolean
+          emp_update_observations: boolean
+          emp_view_caixa: boolean
+          emp_view_history: boolean
+          emp_view_reports: boolean
+          fixed_qr_code: boolean
           id: string
           logo_url: string | null
+          numbered_prisms_count: number
+          numbered_prisms_enabled: boolean
+          observations_enabled: boolean
           parking_name: string | null
           pix_key: string | null
           pix_key_type: string | null
+          plate_recognition: boolean
+          print_address: boolean
+          print_charge_method: boolean
+          print_control_number_receipt: boolean
+          print_control_number_ticket: boolean
+          print_cpf_cnpj: boolean
+          print_customer_name: boolean
+          print_damages: boolean
+          print_disable_qr: boolean
+          print_disable_tolerance: boolean
+          print_exit_2nd_copy: boolean
+          print_large_model_font: boolean
+          print_vehicle_photo: boolean
+          qr_code_value: string | null
+          receipt_entry_text: string | null
+          receipt_footer_text: string | null
+          sequential_numbering_enabled: boolean
+          sequential_numbering_start: number
+          show_customer_info: boolean
+          show_entry_employee: boolean
+          show_observations_in_patio: boolean
+          skip_received_amount: boolean
+          stay_on_entry_screen: boolean
           updated_at: string | null
+          welcome_text: string | null
+          whatsapp_enabled: boolean
+          whatsapp_type: string
+          yearly_access_history: boolean
         }
         Insert: {
+          admin_delete_scope?: string
+          admin_delete_vehicle?: boolean
+          allow_lower_amount?: boolean
+          allow_pay_later?: boolean
+          ask_model_color?: boolean
+          block_daily_history?: boolean
+          business_address?: string | null
+          business_cnpj?: string | null
+          business_phone?: string | null
+          business_phone_type?: string | null
+          car_photo_on_entry?: boolean
+          cash_register_admin_only?: boolean
+          cash_register_enabled?: boolean
+          change_charge_method_on_exit?: boolean
           created_at?: string | null
+          damage_photo_enabled?: boolean
+          damage_registration_enabled?: boolean
+          damage_registration_mode?: string
+          disable_exit_print?: boolean
+          emp_allow_lower_amount?: boolean
+          emp_cancel_entry?: boolean
+          emp_change_payment?: boolean
+          emp_hide_exit_count?: boolean
+          emp_register_monthly?: boolean
+          emp_update_observations?: boolean
+          emp_view_caixa?: boolean
+          emp_view_history?: boolean
+          emp_view_reports?: boolean
+          fixed_qr_code?: boolean
           id?: string
           logo_url?: string | null
+          numbered_prisms_count?: number
+          numbered_prisms_enabled?: boolean
+          observations_enabled?: boolean
           parking_name?: string | null
           pix_key?: string | null
           pix_key_type?: string | null
+          plate_recognition?: boolean
+          print_address?: boolean
+          print_charge_method?: boolean
+          print_control_number_receipt?: boolean
+          print_control_number_ticket?: boolean
+          print_cpf_cnpj?: boolean
+          print_customer_name?: boolean
+          print_damages?: boolean
+          print_disable_qr?: boolean
+          print_disable_tolerance?: boolean
+          print_exit_2nd_copy?: boolean
+          print_large_model_font?: boolean
+          print_vehicle_photo?: boolean
+          qr_code_value?: string | null
+          receipt_entry_text?: string | null
+          receipt_footer_text?: string | null
+          sequential_numbering_enabled?: boolean
+          sequential_numbering_start?: number
+          show_customer_info?: boolean
+          show_entry_employee?: boolean
+          show_observations_in_patio?: boolean
+          skip_received_amount?: boolean
+          stay_on_entry_screen?: boolean
           updated_at?: string | null
+          welcome_text?: string | null
+          whatsapp_enabled?: boolean
+          whatsapp_type?: string
+          yearly_access_history?: boolean
         }
         Update: {
+          admin_delete_scope?: string
+          admin_delete_vehicle?: boolean
+          allow_lower_amount?: boolean
+          allow_pay_later?: boolean
+          ask_model_color?: boolean
+          block_daily_history?: boolean
+          business_address?: string | null
+          business_cnpj?: string | null
+          business_phone?: string | null
+          business_phone_type?: string | null
+          car_photo_on_entry?: boolean
+          cash_register_admin_only?: boolean
+          cash_register_enabled?: boolean
+          change_charge_method_on_exit?: boolean
           created_at?: string | null
+          damage_photo_enabled?: boolean
+          damage_registration_enabled?: boolean
+          damage_registration_mode?: string
+          disable_exit_print?: boolean
+          emp_allow_lower_amount?: boolean
+          emp_cancel_entry?: boolean
+          emp_change_payment?: boolean
+          emp_hide_exit_count?: boolean
+          emp_register_monthly?: boolean
+          emp_update_observations?: boolean
+          emp_view_caixa?: boolean
+          emp_view_history?: boolean
+          emp_view_reports?: boolean
+          fixed_qr_code?: boolean
           id?: string
           logo_url?: string | null
+          numbered_prisms_count?: number
+          numbered_prisms_enabled?: boolean
+          observations_enabled?: boolean
           parking_name?: string | null
           pix_key?: string | null
           pix_key_type?: string | null
+          plate_recognition?: boolean
+          print_address?: boolean
+          print_charge_method?: boolean
+          print_control_number_receipt?: boolean
+          print_control_number_ticket?: boolean
+          print_cpf_cnpj?: boolean
+          print_customer_name?: boolean
+          print_damages?: boolean
+          print_disable_qr?: boolean
+          print_disable_tolerance?: boolean
+          print_exit_2nd_copy?: boolean
+          print_large_model_font?: boolean
+          print_vehicle_photo?: boolean
+          qr_code_value?: string | null
+          receipt_entry_text?: string | null
+          receipt_footer_text?: string | null
+          sequential_numbering_enabled?: boolean
+          sequential_numbering_start?: number
+          show_customer_info?: boolean
+          show_entry_employee?: boolean
+          show_observations_in_patio?: boolean
+          skip_received_amount?: boolean
+          stay_on_entry_screen?: boolean
           updated_at?: string | null
+          welcome_text?: string | null
+          whatsapp_enabled?: boolean
+          whatsapp_type?: string
+          yearly_access_history?: boolean
         }
         Relationships: []
       }

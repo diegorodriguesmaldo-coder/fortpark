@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { searchVehicleModels } from "@/data/vehicle-models";
 import { useCustomerLookup } from "@/hooks/use-customer-lookup";
+import { useSettings } from "@/hooks/use-settings";
 import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "sonner";
 
@@ -49,8 +50,13 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [observations, setObservations] = useState("");
+  const { settings } = useSettings();
   const [printTicket, setPrintTicket] = useState(false);
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
+
+  const showModelColor = settings?.ask_model_color ?? true;
+  const showPhotoButton = settings?.car_photo_on_entry ?? true;
+  const showObservations = settings?.observations_enabled ?? true;
 
   // Suggestions autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<ReturnType<typeof searchVehicleModels>>([]);
@@ -266,9 +272,10 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
             </RadioGroup>
           </div>
 
-          <Separator />
+          {showModelColor && <Separator />}
 
           {/* Modelo + Cor */}
+          {showModelColor && (
           <div className="flex items-end gap-4 py-4">
             <div className="flex-1 relative">
               <Input
@@ -280,7 +287,6 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                   if (modelSuggestions.length > 0) setShowModelSuggestions(true);
                 }}
                 onBlur={() => {
-                  // Delay to allow click on suggestion
                   setTimeout(() => setShowModelSuggestions(false), 200);
                 }}
                 className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
@@ -294,7 +300,6 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                       onClick={() => {
                         setModel(v.model);
                         setShowModelSuggestions(false);
-                        // Auto-set category based on vehicle type
                         if (v.type === "moto") setCategory("moto");
                       }}
                       className="flex items-center gap-2 w-full px-3 py-2 hover:bg-muted text-sm text-left"
@@ -336,27 +341,28 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
               )}
             </div>
           </div>
+          )}
 
-          <Separator />
-
-          {/* Car illustration + Camera */}
-          <div className="py-6 flex items-center justify-center relative">
-            <div className="text-muted-foreground/30">
-              <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15 45 L25 20 L95 20 L105 45 Z" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <rect x="5" y="40" width="110" height="15" rx="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <circle cx="25" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <circle cx="95" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <rect x="35" y="25" width="15" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                <rect x="55" y="25" width="30" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-              </svg>
-            </div>
-            <button className="absolute right-4 p-3 bg-muted rounded-lg text-muted-foreground">
-              <Camera className="h-6 w-6" />
-            </button>
-          </div>
-
-          <Separator />
+          {showPhotoButton && (
+            <>
+              <Separator />
+              <div className="py-6 flex items-center justify-center relative">
+                <div className="text-muted-foreground/30">
+                  <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 45 L25 20 L95 20 L105 45 Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <rect x="5" y="40" width="110" height="15" rx="3" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <circle cx="25" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <circle cx="95" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <rect x="35" y="25" width="15" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                    <rect x="55" y="25" width="30" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  </svg>
+                </div>
+                <button className="absolute right-4 p-3 bg-muted rounded-lg text-muted-foreground">
+                  <Camera className="h-6 w-6" />
+                </button>
+              </div>
+            </>
+          )}
 
           {/* Serviços */}
           <div className="py-4 space-y-3">
@@ -392,17 +398,19 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
             </Button>
           </div>
 
-          <Separator />
-
-          {/* Observações */}
-          <div className="py-4">
-            <Input
-              placeholder="Observações"
-              value={observations}
-              onChange={(e) => setObservations(e.target.value)}
-              className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
-            />
-          </div>
+          {showObservations && (
+            <>
+              <Separator />
+              <div className="py-4">
+                <Input
+                  placeholder="Observações"
+                  value={observations}
+                  onChange={(e) => setObservations(e.target.value)}
+                  className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
+                />
+              </div>
+            </>
+          )}
 
           <Separator />
 

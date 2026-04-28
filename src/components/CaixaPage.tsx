@@ -7,6 +7,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "@/hooks/use-toast";
+import { useCashSession } from "@/hooks/use-cash-session";
+import { useSettings } from "@/hooks/use-settings";
+import { useUserRole } from "@/hooks/use-user-role";
+import CashSessionDialog from "./CashSessionDialog";
 
 
 interface Props {
@@ -146,6 +150,14 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
   const [expenseAmount, setExpenseAmount] = useState("30.00");
   const [expensePrint, setExpensePrint] = useState(false);
   const [totalDespesas, setTotalDespesas] = useState(0);
+  const [closeDialog, setCloseDialog] = useState(false);
+  const { settings } = useSettings();
+  const { isAdmin, isGerente } = useUserRole();
+  const { session: cashSession, isOpen: cashOpen, openSession, closeSession } = useCashSession();
+  const adminGerente = isAdmin || isGerente;
+  const canToggleCash = settings?.cash_register_admin_only ? adminGerente : true;
+  const cashEnabled = settings?.cash_register_enabled ?? true;
+
   const [monthlyStats, setMonthlyStats] = useState({
     quantity: 0,
     late: 0,
@@ -408,13 +420,37 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
           RELATÓRIOS
         </Button>
 
-        <Button
-          className="w-full py-6 text-base font-bold"
-          variant="destructive"
-        >
-          FECHAR CAIXA
-        </Button>
+        {cashEnabled && (
+          <Button
+            className="w-full py-6 text-base font-bold"
+            variant="destructive"
+            disabled={!canToggleCash}
+            onClick={() => {
+              if (!canToggleCash) {
+                toast({ title: "Apenas administradores podem abrir/fechar o caixa", variant: "destructive" });
+                return;
+              }
+              setCloseDialog(true);
+            }}
+          >
+            {cashOpen ? "FECHAR CAIXA" : "ABRIR CAIXA"}
+          </Button>
+        )}
       </main>
+      <CashSessionDialog
+        open={closeDialog}
+        onOpenChange={setCloseDialog}
+        mode={cashOpen ? "close" : "open"}
+        expectedTotal={cashSession?.initial_amount}
+        onConfirm={(amount, notes) => {
+          if (cashOpen && cashSession) {
+            closeSession({ id: cashSession.id, finalAmount: amount, notes });
+          } else {
+            openSession(amount);
+          }
+          setCloseDialog(false);
+        }}
+      />
       <PrintableTicket
         data={{
           controlNumber: 0,

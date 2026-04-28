@@ -6,8 +6,13 @@ interface Props {
   onSaida: () => void;
   onPatio: () => void;
   onCaixa: () => void;
+  onToggleCashSession?: () => void;
   caixaCount?: number;
   canAccessCaixa?: boolean;
+  cashRegisterEnabled?: boolean;
+  cashSessionOpen?: boolean;
+  canToggleCashSession?: boolean;
+  printerConfigured?: boolean;
 }
 
 const buttons = [
@@ -17,7 +22,19 @@ const buttons = [
   { key: "caixa", label: "CAIXA", icon: Receipt, bg: "bg-amber-500 hover:bg-amber-600" },
 ] as const;
 
-export default function MainMenu({ onEntrada, onSaida, onPatio, onCaixa, caixaCount, canAccessCaixa = true }: Props) {
+export default function MainMenu({
+  onEntrada,
+  onSaida,
+  onPatio,
+  onCaixa,
+  onToggleCashSession,
+  caixaCount,
+  canAccessCaixa = true,
+  cashRegisterEnabled = true,
+  cashSessionOpen = false,
+  canToggleCashSession = true,
+  printerConfigured = false,
+}: Props) {
   const handlers: Record<string, () => void> = {
     entrada: onEntrada,
     saida: onSaida,
@@ -52,18 +69,24 @@ export default function MainMenu({ onEntrada, onSaida, onPatio, onCaixa, caixaCo
         ))}
       </div>
 
-      <motion.button
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="w-full rounded-lg bg-muted border border-border py-3 text-base font-bold text-foreground hover:bg-muted/80 transition-colors"
-      >
-        FECHAR CAIXA
-      </motion.button>
+      {cashRegisterEnabled && (
+        <motion.button
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          disabled={!canToggleCashSession}
+          onClick={onToggleCashSession}
+          className="w-full rounded-lg bg-muted border border-border py-3 text-base font-bold text-foreground hover:bg-muted/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {cashSessionOpen ? "FECHAR CAIXA" : "ABRIR CAIXA"}
+        </motion.button>
+      )}
 
-      <p className="text-center text-destructive text-sm">
-        Impressora Bluetooth não configurada
-      </p>
+      {!printerConfigured && (
+        <p className="text-center text-destructive text-sm">
+          Impressora Bluetooth não configurada
+        </p>
+      )}
     </div>
   );
 }
