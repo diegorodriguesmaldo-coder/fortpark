@@ -50,8 +50,13 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [observations, setObservations] = useState("");
+  const { settings } = useSettings();
   const [printTicket, setPrintTicket] = useState(false);
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
+
+  const showModelColor = settings?.ask_model_color ?? true;
+  const showPhotoButton = settings?.car_photo_on_entry ?? true;
+  const showObservations = settings?.observations_enabled ?? true;
 
   // Suggestions autocomplete
   const [modelSuggestions, setModelSuggestions] = useState<ReturnType<typeof searchVehicleModels>>([]);
