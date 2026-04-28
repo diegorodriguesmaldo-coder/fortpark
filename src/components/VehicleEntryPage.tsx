@@ -272,9 +272,10 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
             </RadioGroup>
           </div>
 
-          <Separator />
+          {showModelColor && <Separator />}
 
           {/* Modelo + Cor */}
+          {showModelColor && (
           <div className="flex items-end gap-4 py-4">
             <div className="flex-1 relative">
               <Input
@@ -286,7 +287,6 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                   if (modelSuggestions.length > 0) setShowModelSuggestions(true);
                 }}
                 onBlur={() => {
-                  // Delay to allow click on suggestion
                   setTimeout(() => setShowModelSuggestions(false), 200);
                 }}
                 className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
@@ -300,7 +300,6 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
                       onClick={() => {
                         setModel(v.model);
                         setShowModelSuggestions(false);
-                        // Auto-set category based on vehicle type
                         if (v.type === "moto") setCategory("moto");
                       }}
                       className="flex items-center gap-2 w-full px-3 py-2 hover:bg-muted text-sm text-left"
@@ -342,8 +341,7 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
               )}
             </div>
           </div>
-
-          <Separator />
+          )}
 
           {/* Car illustration + Camera */}
           <div className="py-6 flex items-center justify-center relative">
