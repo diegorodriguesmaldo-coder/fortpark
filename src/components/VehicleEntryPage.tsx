@@ -398,17 +398,19 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
             </Button>
           </div>
 
-          <Separator />
-
-          {/* Observações */}
-          <div className="py-4">
-            <Input
-              placeholder="Observações"
-              value={observations}
-              onChange={(e) => setObservations(e.target.value)}
-              className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
-            />
-          </div>
+          {showObservations && (
+            <>
+              <Separator />
+              <div className="py-4">
+                <Input
+                  placeholder="Observações"
+                  value={observations}
+                  onChange={(e) => setObservations(e.target.value)}
+                  className="border-0 border-b border-border rounded-none bg-transparent px-0 h-auto pb-1 focus-visible:ring-0 focus-visible:border-destructive"
+                />
+              </div>
+            </>
+          )}
 
           <Separator />
 
