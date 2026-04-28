@@ -420,13 +420,37 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
           RELATÓRIOS
         </Button>
 
-        <Button
-          className="w-full py-6 text-base font-bold"
-          variant="destructive"
-        >
-          FECHAR CAIXA
-        </Button>
+        {cashEnabled && (
+          <Button
+            className="w-full py-6 text-base font-bold"
+            variant="destructive"
+            disabled={!canToggleCash}
+            onClick={() => {
+              if (!canToggleCash) {
+                toast({ title: "Apenas administradores podem abrir/fechar o caixa", variant: "destructive" });
+                return;
+              }
+              setCloseDialog(true);
+            }}
+          >
+            {cashOpen ? "FECHAR CAIXA" : "ABRIR CAIXA"}
+          </Button>
+        )}
       </main>
+      <CashSessionDialog
+        open={closeDialog}
+        onOpenChange={setCloseDialog}
+        mode={cashOpen ? "close" : "open"}
+        expectedTotal={cashSession?.initial_amount}
+        onConfirm={(amount, notes) => {
+          if (cashOpen && cashSession) {
+            closeSession({ id: cashSession.id, finalAmount: amount, notes });
+          } else {
+            openSession(amount);
+          }
+          setCloseDialog(false);
+        }}
+      />
       <PrintableTicket
         data={{
           controlNumber: 0,
