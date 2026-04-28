@@ -108,9 +108,27 @@ export function useParking() {
 
     const entryTime = new Date();
     const currentSpot = spots.find(s => s.id === spotId);
-    const spotLabel = currentSpot?.label || "";
+    // Optimistic update
+    setSpots((prev) =>
+      prev.map((s) =>
+        s.id === spotId
+          ? {
+              ...s,
+              status: "occupied" as const,
+              vehicle: { plate: plate.toUpperCase(), model, category, color, entryTime, spotId, phone },
+            }
+          : s
+      )
+    );
 
-    if (error) {
+    // Save to DB
+    const { error } = await supabase.from("parking_records").insert({
+      plate: plate.toUpperCase(),
+      model,
+      category,
+      entry_time: entryTime.toISOString(),
+      spot_label: spotLabel,
+    });
       console.error("Error saving entry:", error);
       toast.error("Erro ao salvar entrada no banco de dados");
       // Rollback optimistic update
