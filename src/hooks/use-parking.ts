@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import type { ParkingSpot, VehicleEntry, ParkingRecord } from "@/types/parking";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -53,7 +53,7 @@ export function useParking() {
                 category: record.category || "pequeno",
                 entryTime: new Date(record.entry_time),
                 spotId: newSpots[index].id,
-                phone: "", // phone not in parking_records currently
+                phone: "", 
               },
             };
           }
@@ -81,9 +81,9 @@ export function useParking() {
   }, []);
 
   // Initialize data
-  useState(() => {
+  useEffect(() => {
     fetchParkingData();
-  });
+  }, [fetchParkingData]);
 
   const registerEntry = useCallback(async (spotId: number, plate: string, model: string, phone?: string, category?: string, color?: string) => {
     // First check if vehicle is already in patio in memory
@@ -108,6 +108,8 @@ export function useParking() {
 
     const entryTime = new Date();
     const currentSpot = spots.find(s => s.id === spotId);
+    const spotLabel = currentSpot?.label || "";
+    
     // Optimistic update
     setSpots((prev) =>
       prev.map((s) =>
@@ -129,6 +131,8 @@ export function useParking() {
       entry_time: entryTime.toISOString(),
       spot_label: spotLabel,
     });
+
+    if (error) {
       console.error("Error saving entry:", error);
       toast.error("Erro ao salvar entrada no banco de dados");
       // Rollback optimistic update
