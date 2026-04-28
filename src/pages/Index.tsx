@@ -100,15 +100,19 @@ const Index = () => {
       <VehicleEntryPage
         controlNumber={controlNumber}
         onBack={() => setView("home")}
-        onSubmit={(data) => {
+        onSubmit={async (data) => {
           const availableSpot = spots.find((s) => s.status === "available");
           if (availableSpot) {
-            registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
-          }
-          if (settings?.stay_on_entry_screen) {
-            // stay
+            const success = await registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
+            if (success) {
+              if (settings?.stay_on_entry_screen) {
+                // stay
+              } else {
+                setView("home");
+              }
+            }
           } else {
-            setView("home");
+            toast.error("Não há vagas disponíveis no pátio!");
           }
         }}
       />
