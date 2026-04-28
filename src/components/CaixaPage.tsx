@@ -7,6 +7,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { toast } from "@/hooks/use-toast";
+import { useCashSession } from "@/hooks/use-cash-session";
+import { useSettings } from "@/hooks/use-settings";
+import { useUserRole } from "@/hooks/use-user-role";
+import CashSessionDialog from "./CashSessionDialog";
 
 
 interface Props {
@@ -146,6 +150,14 @@ export default function CaixaPage({ onBack, onMonthlyClick, occupiedSpots, histo
   const [expenseAmount, setExpenseAmount] = useState("30.00");
   const [expensePrint, setExpensePrint] = useState(false);
   const [totalDespesas, setTotalDespesas] = useState(0);
+  const [closeDialog, setCloseDialog] = useState(false);
+  const { settings } = useSettings();
+  const { isAdmin, isGerente } = useUserRole();
+  const { session: cashSession, isOpen: cashOpen, openSession, closeSession } = useCashSession();
+  const adminGerente = isAdmin || isGerente;
+  const canToggleCash = settings?.cash_register_admin_only ? adminGerente : true;
+  const cashEnabled = settings?.cash_register_enabled ?? true;
+
   const [monthlyStats, setMonthlyStats] = useState({
     quantity: 0,
     late: 0,
