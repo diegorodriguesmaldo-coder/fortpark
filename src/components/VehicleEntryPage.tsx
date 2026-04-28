@@ -343,24 +343,26 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
           </div>
           )}
 
-          {/* Car illustration + Camera */}
-          <div className="py-6 flex items-center justify-center relative">
-            <div className="text-muted-foreground/30">
-              <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15 45 L25 20 L95 20 L105 45 Z" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <rect x="5" y="40" width="110" height="15" rx="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <circle cx="25" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <circle cx="95" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
-                <rect x="35" y="25" width="15" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                <rect x="55" y="25" width="30" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-              </svg>
-            </div>
-            <button className="absolute right-4 p-3 bg-muted rounded-lg text-muted-foreground">
-              <Camera className="h-6 w-6" />
-            </button>
-          </div>
-
-          <Separator />
+          {showPhotoButton && (
+            <>
+              <Separator />
+              <div className="py-6 flex items-center justify-center relative">
+                <div className="text-muted-foreground/30">
+                  <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 45 L25 20 L95 20 L105 45 Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <rect x="5" y="40" width="110" height="15" rx="3" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <circle cx="25" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <circle cx="95" cy="55" r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <rect x="35" y="25" width="15" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                    <rect x="55" y="25" width="30" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  </svg>
+                </div>
+                <button className="absolute right-4 p-3 bg-muted rounded-lg text-muted-foreground">
+                  <Camera className="h-6 w-6" />
+                </button>
+              </div>
+            </>
+          )}
 
           {/* Serviços */}
           <div className="py-4 space-y-3">
