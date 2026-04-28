@@ -8,6 +8,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { useUserRole } from "@/hooks/use-user-role";
 import { useSettings } from "@/hooks/use-settings";
+import { useCashSession } from "@/hooks/use-cash-session";
 import DashboardPanel from "@/components/DashboardPanel";
 import MainMenu from "@/components/MainMenu";
 import PatioPage from "@/components/PatioPage";
@@ -18,6 +19,8 @@ import VehicleExitPage from "@/components/VehicleExitPage";
 import CaixaPage from "@/components/CaixaPage";
 import AdminPage from "@/components/AdminPage";
 import MonthlyCustomersPage from "@/components/MonthlyCustomersPage";
+import CashSessionDialog from "@/components/CashSessionDialog";
+import { toast } from "sonner";
 import type { ParkingSpot } from "@/types/parking";
 
 type View = "home" | "patio" | "caixa" | "entrada" | "saida" | "qr-scan" | "admin" | "mensalistas";
@@ -26,25 +29,35 @@ const Index = () => {
   const navigate = useNavigate();
   const { spots, stats, history, registerEntry, registerExit } = useParking();
   const { signOut } = useAuth();
-  const { canAccessAdmin } = useUserRole();
+  const { canAccessAdmin, isAdmin, isGerente, role } = useUserRole();
   const { theme, toggleTheme } = useTheme();
   const { settings } = useSettings();
+  const { session: cashSession, isOpen: cashOpen, openSession, closeSession } = useCashSession();
+
   const [selectedSpot, setSelectedSpot] = useState<ParkingSpot | null>(null);
   const [exitSpot, setExitSpot] = useState<ParkingSpot | null>(null);
   const [view, setView] = useState<View>("home");
   const [entryMode, setEntryMode] = useState<"entry" | "exit" | null>(null);
-  const [controlNumber] = useState(() => Math.floor(10000 + Math.random() * 90000));
+  const [cashDialog, setCashDialog] = useState<{ open: boolean; mode: "open" | "close" }>({ open: false, mode: "open" });
 
-  const handleEntrada = () => {
-    setView("entrada");
-  };
+  const seqEnabled = settings?.sequential_numbering_enabled ?? false;
+  const seqStart = settings?.sequential_numbering_start ?? 1;
+  const [controlNumber] = useState(() =>
+    seqEnabled ? seqStart + history.length : Math.floor(10000 + Math.random() * 90000)
+  );
 
-  const handleSaida = () => {
-    setView("qr-scan");
-  };
+  // Permissions derived
+  const isOperador = role === "operador";
+  const empCanViewCaixa = settings?.emp_view_caixa ?? false;
+  const canAccessCaixa = !isOperador || empCanViewCaixa;
+  const adminGerente = isAdmin || isGerente;
+  const canToggleCashSession = settings?.cash_register_admin_only ? adminGerente : true;
+  const cashRegisterEnabled = settings?.cash_register_enabled ?? true;
+
+  const handleEntrada = () => setView("entrada");
+  const handleSaida = () => setView("qr-scan");
 
   const handleQrScan = useCallback((code: string) => {
-    // Try to find vehicle by plate from QR code
     const found = spots.find(
       (s) => s.status === "occupied" && s.vehicle?.plate === code.toUpperCase()
     );
@@ -52,7 +65,6 @@ const Index = () => {
       setExitSpot(found);
       setView("saida");
     } else {
-      // Try parsing as spot ID
       const spotId = parseInt(code);
       const spotById = spots.find((s) => s.status === "occupied" && s.id === spotId);
       if (spotById) {
@@ -62,23 +74,25 @@ const Index = () => {
     }
   }, [spots]);
 
-  const handleSpotClick = (spot: ParkingSpot) => {
-    if (entryMode === "entry" && spot.status === "available") {
-      setSelectedSpot(spot);
-    } else if (entryMode === "exit" && spot.status === "occupied") {
-      setSelectedSpot(spot);
-    } else {
-      setSelectedSpot(spot);
+  const handleToggleCashSession = () => {
+    if (!canToggleCashSession) {
+      toast.error("Apenas administradores podem abrir/fechar o caixa");
+      return;
     }
+    setCashDialog({ open: true, mode: cashOpen ? "close" : "open" });
+  };
+
+  const handleConfirmCashSession = (amount: number, notes?: string) => {
+    if (cashDialog.mode === "open") {
+      openSession(amount);
+    } else if (cashSession) {
+      closeSession({ id: cashSession.id, finalAmount: amount, notes });
+    }
+    setCashDialog({ ...cashDialog, open: false });
   };
 
   if (view === "qr-scan") {
-    return (
-      <QrScannerPage
-        onBack={() => setView("home")}
-        onScan={handleQrScan}
-      />
-    );
+    return <QrScannerPage onBack={() => setView("home")} onScan={handleQrScan} />;
   }
 
   if (view === "entrada") {
@@ -91,7 +105,11 @@ const Index = () => {
           if (availableSpot) {
             registerEntry(availableSpot.id, data.plate, data.model || data.category, data.phone, data.category, data.color);
           }
-          setView("home");
+          if (settings?.stay_on_entry_screen) {
+            // stay
+          } else {
+            setView("home");
+          }
         }}
       />
     );
@@ -106,7 +124,6 @@ const Index = () => {
         onConfirmExit={(id, amount, paymentMethod) => {
           registerExit(id, amount, paymentMethod);
           setExitSpot(null);
-
           setView("home");
           setEntryMode(null);
         }}
@@ -146,7 +163,6 @@ const Index = () => {
           }
           setEntryMode(null);
         }}
-
         onExitPage={(spot) => {
           setExitSpot(spot);
           setView("saida");
@@ -154,6 +170,8 @@ const Index = () => {
       />
     );
   }
+
+  const showExits = !(isOperador && settings?.emp_hide_exit_count);
 
   return (
     <div className="min-h-screen bg-background">
@@ -200,7 +218,7 @@ const Index = () => {
           parkingName={settings?.parking_name || "ParkControl"}
           logoUrl={settings?.logo_url}
           occupied={stats.occupied}
-          exits={history.length}
+          exits={showExits ? history.length : 0}
           cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle.category) && !["grande", "caminhonete"].includes(s.vehicle.category)).length}
           vans={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && ["grande", "caminhonete"].includes(s.vehicle.category)).length}
           motos={spots.filter((s) => s.status === "occupied" && s.vehicle?.category === "moto").length}
@@ -213,14 +231,15 @@ const Index = () => {
             onSaida={handleSaida}
             onPatio={() => { setEntryMode(null); setView("patio"); }}
             onCaixa={() => setView("caixa")}
+            onToggleCashSession={handleToggleCashSession}
             caixaCount={history.length}
-            canAccessCaixa={canAccessAdmin}
+            canAccessCaixa={canAccessCaixa}
+            cashRegisterEnabled={cashRegisterEnabled}
+            cashSessionOpen={cashOpen}
+            canToggleCashSession={canToggleCashSession}
           />
         )}
-
-
       </main>
-
 
       <VehicleEntryDialog
         spot={selectedSpot}
@@ -240,7 +259,14 @@ const Index = () => {
           setSelectedSpot(null);
           setEntryMode(null);
         }}
+      />
 
+      <CashSessionDialog
+        open={cashDialog.open}
+        onOpenChange={(o) => setCashDialog({ ...cashDialog, open: o })}
+        mode={cashDialog.mode}
+        onConfirm={handleConfirmCashSession}
+        expectedTotal={cashSession?.initial_amount}
       />
     </div>
   );
