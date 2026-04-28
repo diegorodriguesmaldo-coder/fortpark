@@ -93,7 +93,7 @@ export function useParking() {
       return false;
     }
 
-    // Check in database just to be sure (async)
+    // Check in database
     const { data: existing, error: checkError } = await supabase
       .from("parking_records")
       .select("id")
@@ -107,28 +107,8 @@ export function useParking() {
     }
 
     const entryTime = new Date();
-    
-    // Optimistic update
-    setSpots((prev) =>
-      prev.map((s) =>
-        s.id === spotId
-          ? {
-              ...s,
-              status: "occupied" as const,
-              vehicle: { plate: plate.toUpperCase(), model, category, color, entryTime, spotId, phone },
-            }
-          : s
-      )
-    );
-
-    // Save to DB
-    const { error } = await supabase.from("parking_records").insert({
-      plate: plate.toUpperCase(),
-      model,
-      category,
-      entry_time: entryTime.toISOString(),
-      spot_label: spots.find(s => s.id === spotId)?.label || "",
-    });
+    const currentSpot = spots.find(s => s.id === spotId);
+    const spotLabel = currentSpot?.label || "";
 
     if (error) {
       console.error("Error saving entry:", error);
