@@ -248,11 +248,13 @@ const Index = () => {
       <VehicleEntryDialog
         spot={selectedSpot}
         onClose={() => setSelectedSpot(null)}
-        onEntry={(id, plate, model) => {
-          registerEntry(id, plate, model);
-          setSelectedSpot(null);
-          setView("home");
-          setEntryMode(null);
+        onEntry={async (id, plate, model) => {
+          const success = await registerEntry(id, plate, model);
+          if (success) {
+            setSelectedSpot(null);
+            setView("home");
+            setEntryMode(null);
+          }
         }}
         onExit={(id) => {
           const spot = spots.find(s => s.id === id);
