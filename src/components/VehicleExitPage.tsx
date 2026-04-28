@@ -180,6 +180,19 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
           </div>
         </div>
 
+        {showCustomerInfo && (vehicle.phone || (vehicle as any).name) && (
+          <div className="grid grid-cols-2 border-b border-border pb-3">
+            <div>
+              <p className="text-base font-bold text-foreground truncate">{(vehicle as any).name || "—"}</p>
+              <p className="text-sm text-muted-foreground">Cliente</p>
+            </div>
+            <div>
+              <p className="text-base font-bold text-foreground truncate">{vehicle.phone || "—"}</p>
+              <p className="text-sm text-muted-foreground">Telefone</p>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-2 border-b border-border pb-3">
           <div>
             <p className="text-2xl font-bold text-foreground">{elapsed}</p>
@@ -191,6 +204,7 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
           </div>
         </div>
 
+        {!skipReceivedAmount && (
         <div className="grid grid-cols-2 border-b border-border pb-3">
           <div>
             <p className="text-2xl font-bold text-foreground">R$ {troco.toFixed(2).replace(".", ",")}</p>
@@ -209,6 +223,7 @@ export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirm
             <p className="text-sm text-muted-foreground">Valor recebido</p>
           </div>
         </div>
+        )}
 
         {/* CPF/CNPJ */}
         <div className="border-b border-border pb-3">
