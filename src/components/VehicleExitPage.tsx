@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import type { ParkingSpot } from "@/types/parking";
 import { supabase } from "@/integrations/supabase/client";
 import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
+import { useSettings } from "@/hooks/use-settings";
 import { toast } from "sonner";
 
 
@@ -30,13 +31,23 @@ interface PricingRule {
 }
 
 export default function VehicleExitPage({ spot, controlNumber, onBack, onConfirmExit }: Props) {
+  const { settings } = useSettings();
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("especie");
   const [valorRecebido, setValorRecebido] = useState("");
   const [cpfCnpj, setCpfCnpj] = useState("");
-  const [printReceipt, setPrintReceipt] = useState(false);
+  const [printReceipt, setPrintReceipt] = useState(!(settings?.disable_exit_print ?? false));
   const [elapsed, setElapsed] = useState("");
   const [total, setTotal] = useState(0);
   const [pricingRule, setPricingRule] = useState<PricingRule | null>(null);
+
+  // Update default print state when settings load
+  useEffect(() => {
+    if (settings) setPrintReceipt(!settings.disable_exit_print);
+  }, [settings?.disable_exit_print]);
+
+  const showCustomerInfo = settings?.show_customer_info ?? true;
+  const skipReceivedAmount = settings?.skip_received_amount ?? false;
+  const changeChargeOnExit = settings?.change_charge_method_on_exit ?? false;
 
   const vehicle = spot.vehicle!;
 
