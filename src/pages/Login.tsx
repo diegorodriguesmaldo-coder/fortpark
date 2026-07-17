@@ -31,7 +31,7 @@ export default function Login() {
 
   // Redirect if already logged in
   if (user) {
-    navigate("/", { replace: true });
+    navigate("/app", { replace: true });
     return null;
   }
 
@@ -60,7 +60,7 @@ export default function Login() {
           } else {
             localStorage.removeItem(REMEMBER_KEY);
           }
-          navigate("/");
+          navigate("/app");
         }
       }
     } finally {
