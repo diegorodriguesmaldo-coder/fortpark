@@ -142,7 +142,7 @@ const Index = () => {
       <CaixaPage
         onBack={() => setView("home")}
         onMonthlyClick={() => setView("mensalistas")}
-        occupiedSpots={stats.occupied}
+        occupiedSpots={stats?.occupied || 0}
         history={history}
       />
     );
@@ -223,7 +223,7 @@ const Index = () => {
         <DashboardPanel
           parkingName={settings?.parking_name || "ParkControl"}
           logoUrl={settings?.logo_url}
-          occupied={stats.occupied}
+          occupied={stats?.occupied || 0}
           exits={showExits ? history.length : 0}
           cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle.category) && !["grande", "caminhonete"].includes(s.vehicle.category)).length}
           vans={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && ["grande", "caminhonete"].includes(s.vehicle.category)).length}
@@ -281,4 +281,5 @@ const Index = () => {
 };
 
 export default Index;
+
 
