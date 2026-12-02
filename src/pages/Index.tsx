@@ -225,8 +225,8 @@ const Index = () => {
           logoUrl={settings?.logo_url}
           occupied={stats?.occupied || 0}
           exits={showExits ? history.length : 0}
-          cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle.category) && !["grande", "caminhonete"].includes(s.vehicle.category)).length}
-          vans={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && ["grande", "caminhonete"].includes(s.vehicle.category)).length}
+          cars={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && !["moto"].includes(s.vehicle?.category) && !["grande", "caminhonete"].includes(s.vehicle?.category)).length}
+          vans={spots.filter((s) => s.status === "occupied" && s.vehicle?.category && ["grande", "caminhonete"].includes(s.vehicle?.category)).length}
           motos={spots.filter((s) => s.status === "occupied" && s.vehicle?.category === "moto").length}
           canViewFinancials={canAccessAdmin}
         />
@@ -281,5 +281,6 @@ const Index = () => {
 };
 
 export default Index;
+
 
 
