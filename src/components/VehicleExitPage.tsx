@@ -10,6 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { PrintableTicket, printTicket as triggerPrint } from "./PrintableTicket";
 import { useSettings } from "@/hooks/use-settings";
 import { toast } from "sonner";
+import PixPaymentDialog from "./PixPaymentDialog";
+import { useSettings } from "@/hooks/use-settings";
 
 
 interface Props {

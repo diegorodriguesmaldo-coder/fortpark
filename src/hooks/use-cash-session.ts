@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useTenant } from "./use-tenant";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 
@@ -19,6 +20,7 @@ export interface CashSession {
 }
 
 export function useCashSession() {
+ const { tenantId } = useTenant();
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
@@ -26,7 +28,7 @@ export function useCashSession() {
     queryKey: ["cash_session", "current"],
     queryFn: async () => {
       const { data, error } = await (supabase as any)
-        .from("cash_sessions")
+        .from("cash_sessions").eq("tenant_id", tenantId)
         .select("*")
         .is("closed_at", null)
         .order("opened_at", { ascending: false })
@@ -43,7 +45,7 @@ export function useCashSession() {
   const openSession = useMutation({
     mutationFn: async (initialAmount: number) => {
       if (!user) throw new Error("Não autenticado");
-      const { error } = await (supabase as any).from("cash_sessions").insert({
+      const { error } = await (supabase as any).from("cash_sessions").eq("tenant_id", tenantId).insert({
         opened_by: user.id,
         opened_by_name: user.email,
         initial_amount: initialAmount,
@@ -61,7 +63,7 @@ export function useCashSession() {
     mutationFn: async ({ id, finalAmount, notes }: { id: string; finalAmount: number; notes?: string }) => {
       if (!user) throw new Error("Não autenticado");
       const { error } = await (supabase as any)
-        .from("cash_sessions")
+        .from("cash_sessions").eq("tenant_id", tenantId)
         .update({
           closed_by: user.id,
           closed_by_name: user.email,

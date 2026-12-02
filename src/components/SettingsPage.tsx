@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { useTenant } from "@/hooks/use-tenant";
 import { useSettings, type Settings } from "@/hooks/use-settings";
 import { useRef, useState, useEffect } from "react";
 import { toast } from "sonner";

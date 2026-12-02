@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useTenant } from "./use-tenant";
 import { toast } from "sonner";
 
 export interface Settings {
@@ -78,13 +79,14 @@ export interface Settings {
 }
 
 export function useSettings() {
+ const { tenantId } = useTenant();
   const queryClient = useQueryClient();
 
   const { data: settings, isLoading } = useQuery({
     queryKey: ["settings"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("settings")
+        .from("settings").eq("tenant_id", tenantId)
         .select("*")
         .maybeSingle();
 
@@ -99,19 +101,19 @@ export function useSettings() {
   const updateSettings = useMutation({
     mutationFn: async (newSettings: Partial<Settings>) => {
       const { data: currentSettings } = await supabase
-        .from("settings")
+        .from("settings").eq("tenant_id", tenantId)
         .select("id")
         .maybeSingle();
 
       if (currentSettings) {
         const { error } = await supabase
-          .from("settings")
+          .from("settings").eq("tenant_id", tenantId)
           .update(newSettings as any)
           .eq("id", currentSettings.id);
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from("settings")
+          .from("settings").eq("tenant_id", tenantId)
           .insert([newSettings as any]);
         if (error) throw error;
       }

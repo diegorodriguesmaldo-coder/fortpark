@@ -1,6 +1,7 @@
 export type SpotStatus = "available" | "occupied" | "reserved";
 
 export interface ParkingSpot {
+  tenantId?: string;
   id: number;
   label: string;
   status: SpotStatus;
@@ -8,6 +9,7 @@ export interface ParkingSpot {
 }
 
 export interface VehicleEntry {
+  tenantId?: string;
   plate: string;
   model: string;
   category?: string;
@@ -18,5 +20,6 @@ export interface VehicleEntry {
 }
 
 export interface ParkingRecord extends VehicleEntry {
+  tenantId?: string;
   exitTime?: Date;
 }
