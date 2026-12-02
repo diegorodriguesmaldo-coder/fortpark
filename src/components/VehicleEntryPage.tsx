@@ -42,7 +42,7 @@ interface Props {
 }
 
 export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Props) {
-  const [plate, setPlate] = useState("");
+  const [plate, setPlate] = useState(props.initialPlate || "");
   const [category, setCategory] = useState("pequeno");
   const [model, setModel] = useState("");
   const [color, setColor] = useState("Vermelho");
@@ -51,6 +51,14 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
   const [phone, setPhone] = useState("");
   const [observations, setObservations] = useState("");
   const { settings } = useSettings();
+
+useEffect(() => {
+  if (props.initialPlate) {
+    setPlate(props.initialPlate);
+  }
+}, [props.initialPlate]);
+
+
   const [printTicket, setPrintTicket] = useState(false);
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
 
@@ -443,4 +451,5 @@ export default function VehicleEntryPage({ controlNumber, onBack, onSubmit }: Pr
     </div>
   );
 }
+
 

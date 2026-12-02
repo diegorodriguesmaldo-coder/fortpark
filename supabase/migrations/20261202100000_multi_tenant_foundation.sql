@@ -88,7 +88,7 @@ BEGIN
   IF v_tenant_id IS NULL THEN
     -- Create a new tenant for the first-time user
     INSERT INTO public.tenants (name, slug) 
-    VALUES (NEW.email || ''s Parking', lower(regexp_replace(NEW.email, '[^a-zA-Z0-9]', '-', 'g')))
+    VALUES (format('%s''s Parking', NEW.email), lower(regexp_replace(NEW.email, '[^a-zA-Z0-9]', '-', 'g')))
     RETURNING id INTO v_tenant_id;
     
     -- Associate user with new tenant as admin

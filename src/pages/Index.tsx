@@ -4,6 +4,7 @@ import { Printer, MoreVertical, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useParking } from "@/hooks/use-parking";
+import { useVoicePlate } from "@/hooks/use-voice-plate";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { useUserRole } from "@/hooks/use-user-role";
@@ -35,6 +36,7 @@ const Index = () => {
   const { session: cashSession, isOpen: cashOpen, openSession, closeSession } = useCashSession();
 
   const [selectedSpot, setSelectedSpot] = useState<ParkingSpot | null>(null);
+  const { plate: voicePlate, isListening, startListening, stopListening, recognizePlateFromImage, browserSupportsSpeechRecognition } = useVoicePlate();
   const [exitSpot, setExitSpot] = useState<ParkingSpot | null>(null);
   const [view, setView] = useState<View>("home");
   const [entryMode, setEntryMode] = useState<"entry" | "exit" | null>(null);
@@ -279,3 +281,4 @@ const Index = () => {
 };
 
 export default Index;
+
