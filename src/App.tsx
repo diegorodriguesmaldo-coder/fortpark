@@ -23,6 +23,8 @@ const App = () => (
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<AuthGuard><Index /></AuthGuard>} />
+          
+          <Route path="/admin/super-admin" element={<SuperAdminPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -32,3 +34,5 @@ const App = () => (
 );
 
 export default App;
+
+
